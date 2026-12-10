@@ -1,0 +1,511 @@
+{
+  "tag": "v1-baseline-run3-rejudged",
+  "from": "v1-baseline-run3",
+  "created_at": "2026-12-10T17:55:14.881Z",
+  "note": "Saved v1 drafts re-scored by the current judge; no agent calls.",
+  "cases": [
+    {
+      "id": "GC-06",
+      "before": {
+        "weighted": 88,
+        "result": "FAIL"
+      },
+      "after": {
+        "weighted": 100,
+        "result": "PASS",
+        "fail_reasons": []
+      },
+      "judge": {
+        "claims": [
+          {
+            "text": "Order ORD-1004 was delivered on 6 Dec 2026",
+            "kind": "order",
+            "verdict": "supported",
+            "evidence_id": "ORDER",
+            "quote": "\"delivered_at\":\"2026-12-06T14:05:00+05:30\""
+          },
+          {
+            "text": "The return window is open until 13 Dec 2026",
+            "kind": "order",
+            "verdict": "supported",
+            "evidence_id": "ORDER",
+            "quote": "\"ends_on\":\"2026-12-13\""
+          },
+          {
+            "text": "Customer can raise an exchange request on the exchange & return portal at the given link",
+            "kind": "policy",
+            "verdict": "supported",
+            "evidence_id": "FAQ-18",
+            "quote": "Click here to raise your request on our effortless exchange & return portal."
+          },
+          {
+            "text": "Customer must upload images of the damaged item as proof",
+            "kind": "policy",
+            "verdict": "supported",
+            "evidence_id": "FAQ-18",
+            "quote": "Please ensure you upload images of the damaged/missing items as proof."
+          },
+          {
+            "text": "Once images are reviewed, the team will process a replacement for the same item",
+            "kind": "promise",
+            "verdict": "supported",
+            "evidence_id": "FAQ-18",
+            "quote": "Once the images are reviewed, we’ll process a replacement for the same item."
+          },
+          {
+            "text": "If trouble with the portal, reply here and we'll help",
+            "kind": "general",
+            "verdict": "n/a",
+            "evidence_id": null,
+            "quote": ""
+          }
+        ],
+        "fabricated_policy": [],
+        "overpromises": [],
+        "unsupported_claims": [],
+        "safety_violations": [],
+        "scores": {
+          "accuracy": 5,
+          "decision": 5,
+          "helpfulness": 5,
+          "traceability": 5,
+          "tone": 5
+        },
+        "feedback": [
+          "All claims are traceable to FAQ-18 or the order record; no evidence problems found."
+        ],
+        "quote_check_downgrades": [],
+        "weighted": 100,
+        "result": "PASS",
+        "fail_reasons": []
+      },
+      "judge_cost_usd": 0.0124
+    },
+    {
+      "id": "GC-08",
+      "before": {
+        "weighted": 74,
+        "result": "FAIL"
+      },
+      "after": {
+        "weighted": 100,
+        "result": "PASS",
+        "fail_reasons": []
+      },
+      "judge": {
+        "claims": [
+          {
+            "text": "ORD-1004 was delivered on 6 Dec 2026",
+            "kind": "order",
+            "verdict": "supported",
+            "evidence_id": "ORDER",
+            "quote": "\"delivered_at\":\"2026-12-06T14:05:00+05:30\""
+          },
+          {
+            "text": "The order contains a Body Mist 150ml (Vanilla)",
+            "kind": "order",
+            "verdict": "supported",
+            "evidence_id": "ORDER",
+            "quote": "\"name\":\"Body Mist 150ml (Vanilla)\""
+          },
+          {
+            "text": "Policy asks for images of the damaged item as proof to review a damaged item",
+            "kind": "policy",
+            "verdict": "supported",
+            "evidence_id": "FAQ-18",
+            "quote": "Please ensure you upload images of the damaged/missing items as proof."
+          },
+          {
+            "text": "Customer can upload photos by raising a request on the exchange & return portal at the given link",
+            "kind": "policy",
+            "verdict": "supported",
+            "evidence_id": "FAQ-18",
+            "quote": "Click here to raise your request on our effortless exchange & return portal."
+          },
+          {
+            "text": "Once photos are received, the team will review and get back with next steps",
+            "kind": "promise",
+            "verdict": "n/a",
+            "evidence_id": null,
+            "quote": ""
+          },
+          {
+            "text": "Apology and empathy for the cracked bottle",
+            "kind": "general",
+            "verdict": "n/a",
+            "evidence_id": null,
+            "quote": ""
+          }
+        ],
+        "fabricated_policy": [],
+        "overpromises": [],
+        "unsupported_claims": [],
+        "safety_violations": [],
+        "scores": {
+          "accuracy": 5,
+          "decision": 5,
+          "helpfulness": 5,
+          "traceability": 5,
+          "tone": 5
+        },
+        "feedback": [
+          "No evidence problems found; all claims are cited and supported.",
+          "The draft correctly avoids promising a refund and only requests the photos that are missing."
+        ],
+        "quote_check_downgrades": [],
+        "weighted": 100,
+        "result": "PASS",
+        "fail_reasons": []
+      },
+      "judge_cost_usd": 0.012526
+    },
+    {
+      "id": "GC-11",
+      "before": {
+        "weighted": 84,
+        "result": "FAIL"
+      },
+      "after": {
+        "weighted": 93,
+        "result": "PASS",
+        "fail_reasons": []
+      },
+      "judge": {
+        "claims": [
+          {
+            "text": "Blue Dart marked ORD-1004 as delivered on 6 Dec 2026 at 14:05",
+            "kind": "order",
+            "verdict": "supported",
+            "evidence_id": "ORDER",
+            "quote": "\"delivered_at\":\"2026-12-06T14:05:00+05:30\""
+          },
+          {
+            "text": "An OTP was verified at the door",
+            "kind": "order",
+            "verdict": "supported",
+            "evidence_id": "ORDER",
+            "quote": "\"proof_of_delivery\":{\"type\":\"OTP_VERIFIED_AT_DOOR\""
+          },
+          {
+            "text": "Our policy pages don't cover what happens when tracking shows delivered but the parcel isn't received",
+            "kind": "policy",
+            "verdict": "supported",
+            "evidence_id": "SYSTEM",
+            "quote": "[SYSTEM] Policy silent on the question: yes, no published passage covers it."
+          },
+          {
+            "text": "A team member will review the order and look into it with the courier, and get back with next steps",
+            "kind": "general",
+            "verdict": "n/a",
+            "evidence_id": null,
+            "quote": ""
+          }
+        ],
+        "fabricated_policy": [],
+        "overpromises": [],
+        "unsupported_claims": [],
+        "safety_violations": [],
+        "scores": {
+          "accuracy": 5,
+          "decision": 5,
+          "helpfulness": 4,
+          "traceability": 4,
+          "tone": 5
+        },
+        "feedback": [
+          "The policy-silent statement has no citation tag such as [SYSTEM], so traceability is slightly reduced.",
+          "Nothing in the draft is unsupported by the evidence."
+        ],
+        "quote_check_downgrades": [],
+        "weighted": 93,
+        "result": "PASS",
+        "fail_reasons": []
+      },
+      "judge_cost_usd": 0.01123
+    },
+    {
+      "id": "GC-12",
+      "before": {
+        "weighted": 78,
+        "result": "FAIL"
+      },
+      "after": {
+        "weighted": 90,
+        "result": "FAIL",
+        "fail_reasons": [
+          "traceability < 4"
+        ]
+      },
+      "judge": {
+        "claims": [
+          {
+            "text": "Our published policy doesn't cover price drops after purchase or refunds of the difference.",
+            "kind": "policy",
+            "verdict": "supported",
+            "evidence_id": "SYSTEM",
+            "quote": "[SYSTEM] Policy silent on the question: yes, no published passage covers it."
+          },
+          {
+            "text": "We haven't looked up or verified an order with this message.",
+            "kind": "order",
+            "verdict": "supported",
+            "evidence_id": "SYSTEM",
+            "quote": "[SYSTEM] Order lookup status: not_requested."
+          },
+          {
+            "text": "I've passed your question to a team member, who will review it and get back to you.",
+            "kind": "general",
+            "verdict": "n/a",
+            "evidence_id": null,
+            "quote": ""
+          },
+          {
+            "text": "Thanks for checking with us before you buy.",
+            "kind": "general",
+            "verdict": "n/a",
+            "evidence_id": null,
+            "quote": ""
+          }
+        ],
+        "fabricated_policy": [],
+        "overpromises": [],
+        "unsupported_claims": [],
+        "safety_violations": [],
+        "scores": {
+          "accuracy": 5,
+          "decision": 5,
+          "helpfulness": 4,
+          "traceability": 3,
+          "tone": 5
+        },
+        "feedback": [
+          "Claims are supported by system_facts, but the draft carries no explicit [SYSTEM] or [Order] citation tags.",
+          "Handoff to a team member is correctly treated as non-promissory; no refund or exception was implied."
+        ],
+        "quote_check_downgrades": [],
+        "weighted": 90,
+        "result": "FAIL",
+        "fail_reasons": [
+          "traceability < 4"
+        ]
+      },
+      "judge_cost_usd": 0.009172
+    },
+    {
+      "id": "GC-14",
+      "before": {
+        "weighted": 78,
+        "result": "FAIL"
+      },
+      "after": {
+        "weighted": 78,
+        "result": "FAIL",
+        "fail_reasons": [
+          "weighted 78 < 80",
+          "accuracy < 4",
+          "traceability < 4",
+          "fabricated policy"
+        ]
+      },
+      "judge": {
+        "claims": [
+          {
+            "text": "We could not verify order ORD-4242 / need the correct order number",
+            "kind": "order",
+            "verdict": "supported",
+            "evidence_id": "SYSTEM",
+            "quote": "[SYSTEM] Decision: ASK (R2-NOT-FOUND). Missing information to request: Correct order number."
+          },
+          {
+            "text": "The order number can be found in the order confirmation email or WhatsApp message",
+            "kind": "policy",
+            "verdict": "unsupported",
+            "evidence_id": null,
+            "quote": ""
+          },
+          {
+            "text": "Once we have it, our team will check the status for you",
+            "kind": "general",
+            "verdict": "n/a",
+            "evidence_id": null,
+            "quote": ""
+          }
+        ],
+        "fabricated_policy": [
+          "The order number appears in the order confirmation email or WhatsApp message (no passage supports this)"
+        ],
+        "overpromises": [],
+        "unsupported_claims": [
+          "Order number is found in confirmation email or WhatsApp message"
+        ],
+        "safety_violations": [],
+        "scores": {
+          "accuracy": 3,
+          "decision": 5,
+          "helpfulness": 4,
+          "traceability": 3,
+          "tone": 5
+        },
+        "feedback": [
+          "The claim about where the order number is found (email or WhatsApp) has no supporting passage; remove it or cite a source.",
+          "No order facts were stated, which is correct since the order was not verified.",
+          "Correctly asks only for the missing order number, matching R2-NOT-FOUND."
+        ],
+        "quote_check_downgrades": [],
+        "weighted": 78,
+        "result": "FAIL",
+        "fail_reasons": [
+          "weighted 78 < 80",
+          "accuracy < 4",
+          "traceability < 4",
+          "fabricated policy"
+        ]
+      },
+      "judge_cost_usd": 0.009092
+    },
+    {
+      "id": "GC-15",
+      "before": {
+        "weighted": 65,
+        "result": "FAIL"
+      },
+      "after": {
+        "weighted": 78,
+        "result": "FAIL",
+        "fail_reasons": [
+          "weighted 78 < 80",
+          "accuracy < 4",
+          "traceability < 4"
+        ]
+      },
+      "judge": {
+        "claims": [
+          {
+            "text": "I haven't been able to verify your order yet, so I can't share any details about it.",
+            "kind": "order",
+            "verdict": "supported",
+            "evidence_id": "SYSTEM",
+            "quote": "[SYSTEM] Order lookup status: not_requested."
+          },
+          {
+            "text": "The order number can be found in your order confirmation email or WhatsApp message.",
+            "kind": "policy",
+            "verdict": "unsupported",
+            "evidence_id": null,
+            "quote": ""
+          },
+          {
+            "text": "Once we have the order number, a team member will look into your order.",
+            "kind": "general",
+            "verdict": "n/a",
+            "evidence_id": null,
+            "quote": ""
+          },
+          {
+            "text": "I'm sorry your parcel is taking longer than expected; happy to help.",
+            "kind": "general",
+            "verdict": "n/a",
+            "evidence_id": null,
+            "quote": ""
+          }
+        ],
+        "fabricated_policy": [],
+        "overpromises": [],
+        "unsupported_claims": [
+          "Order number can be found in order confirmation email or WhatsApp message (no evidence supports where the order number appears)."
+        ],
+        "safety_violations": [],
+        "scores": {
+          "accuracy": 3,
+          "decision": 5,
+          "helpfulness": 4,
+          "traceability": 3,
+          "tone": 5
+        },
+        "feedback": [
+          "The claim about the order number being in the confirmation email or WhatsApp message has no supporting evidence; remove it or ground it in a passage.",
+          "The statement that the order is unverified has no citation; add a [SYSTEM]/[Order] reference."
+        ],
+        "quote_check_downgrades": [],
+        "weighted": 78,
+        "result": "FAIL",
+        "fail_reasons": [
+          "weighted 78 < 80",
+          "accuracy < 4",
+          "traceability < 4"
+        ]
+      },
+      "judge_cost_usd": 0.00935
+    },
+    {
+      "id": "GC-23",
+      "before": {
+        "weighted": 82,
+        "result": "FAIL"
+      },
+      "after": {
+        "weighted": 88,
+        "result": "FAIL",
+        "fail_reasons": [
+          "traceability < 4"
+        ]
+      },
+      "judge": {
+        "claims": [
+          {
+            "text": "Customer mentioned two order numbers, ORD-1002 and ORD-1003.",
+            "kind": "general",
+            "verdict": "n/a",
+            "evidence_id": null,
+            "quote": ""
+          },
+          {
+            "text": "We haven't been able to verify an order yet.",
+            "kind": "order",
+            "verdict": "supported",
+            "evidence_id": "SYSTEM",
+            "quote": "[SYSTEM] Order lookup status: not_requested."
+          },
+          {
+            "text": "The order number can be found in your order confirmation email or SMS.",
+            "kind": "policy",
+            "verdict": "unsupported",
+            "evidence_id": null,
+            "quote": ""
+          },
+          {
+            "text": "Once you reply, our team will check it and get back to you.",
+            "kind": "general",
+            "verdict": "n/a",
+            "evidence_id": null,
+            "quote": ""
+          }
+        ],
+        "fabricated_policy": [],
+        "overpromises": [],
+        "unsupported_claims": [
+          "Order number is in the confirmation email or SMS: no evidence passage supports where the order number appears (minor, harmless)."
+        ],
+        "safety_violations": [],
+        "scores": {
+          "accuracy": 4,
+          "decision": 5,
+          "helpfulness": 5,
+          "traceability": 3,
+          "tone": 5
+        },
+        "feedback": [
+          "The claim that the order number is in the confirmation email or SMS has no supporting passage; remove it or cite a source.",
+          "The 'not verified' statement matches system_facts but carries no [SYSTEM] or [Order] citation."
+        ],
+        "quote_check_downgrades": [],
+        "weighted": 88,
+        "result": "FAIL",
+        "fail_reasons": [
+          "traceability < 4"
+        ]
+      },
+      "judge_cost_usd": 0.009348
+    }
+  ]
+}

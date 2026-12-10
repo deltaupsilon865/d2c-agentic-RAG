@@ -13,6 +13,7 @@ function loadResults(): any[] {
     .readdirSync(dir)
     .filter((f) => f.endsWith(".json"))
     .map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")))
+    .filter((r) => r.runs?.length && r.runs.every((x: any) => x.summary)) // skip log reconstructions / empty files
     .sort((a, b) => b.created_at.localeCompare(a.created_at));
 }
 

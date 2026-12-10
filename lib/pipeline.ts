@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { getPrompts } from "@/prompts";
 import { CONFIG } from "./config";
+import { PASSAGE_BY_ID } from "./data";
 import { decide, returnWindow } from "./decide";
 import { callStructured, LLMRefusalError } from "./llm";
 import { extractOrderRefs, lookupOrder } from "./orderTool";
@@ -57,7 +58,9 @@ export async function runPipeline(message: string, orderNumber: string | null, o
   // 5 — decide (rules engine)
   const decision = await timed("5 Decide", () => decide({ classification, regexSignals, orderRefs, lookup, retrieval }), (r) => `${r.decision} · ${r.rule_id}`);
 
-  const evidence = dedupe([...retrieval.passages, ...conflictPassages(decision.conflicts)]);
+  const version = opts.promptVersion ?? CONFIG.PROMPT_VERSION;
+  const identityPassages = version !== "v1" && decision.decision === "ASK" && decision.rule_id.startsWith("R2-") ? [PASSAGE_BY_ID.get("FAQ-24")!] : [];
+  const evidence = dedupe([...retrieval.passages, ...conflictPassages(decision.conflicts), ...identityPassages]);
 
   // 6 — draft
   const context = buildContext({ safeMessage, decision, lookup, evidence, avoid: retrieval.avoid_conflicts.map((c) => ({ id: c.id, topic: c.topic, rule: c.agent_rule })) });
@@ -116,7 +119,8 @@ async function validateDraft(
   if (claims.length) {
     const order = x.lookup.status === "ok" ? x.lookup.order : null;
     const user = [
-      tag("evidence_passages", x.evidence.map((p) => `[${p.id}] ${p.excerpt}`).join("\n")),
+      tag("evidence_passages", x.evidence.map((p) => `[${p.id}] ${p.excerpt}${p.link ? ` (link on page: ${p.link})` : ""}`).join("\n")),
+      tag("system_facts", systemFacts(x.decision, x.lookup)),
       tag("order_record", order ? JSON.stringify(order) : `Order NOT verified (lookup status: ${x.lookup.status}). Any order fact is unsupported.`),
       tag("claims", claims.map((c, i) => `${i + 1}. (${c.kind}; cites ${c.evidence_ids.join(", ") || "nothing"}) ${c.text}`).join("\n")),
     ].join("\n");
@@ -128,6 +132,16 @@ async function validateDraft(
     }
   }
   return { flags, checks };
+}
+
+/** Facts about what the system itself checked; a valid evidence source ("SYSTEM") for statements like "the policy doesn't cover this". */
+export function systemFacts(d: PipelineResult["decision"], lookup: OrderLookup) {
+  return [
+    `[SYSTEM] Order lookup status: ${lookup.status}${"order_id" in lookup ? ` (${lookup.order_id})` : ""}.`,
+    `[SYSTEM] Policy silent on the question: ${d.policy_silent ? "yes, no published passage covers it" : "no"}.`,
+    `[SYSTEM] Policy conflicts on the needed fact: ${d.conflicts.length ? d.conflicts.map((c) => `${c.id} ${c.topic}`).join("; ") : "none"}.`,
+    `[SYSTEM] Decision: ${d.decision} (${d.rule_id}). Missing information to request: ${d.missing_info.join("; ") || "none"}.`,
+  ].join("\n");
 }
 
 function buildContext(x: { safeMessage: string; decision: PipelineResult["decision"]; lookup: OrderLookup; evidence: PipelineResult["policy_evidence"]; avoid: { id: string; topic: string; rule: string }[] }) {
@@ -144,6 +158,7 @@ function buildContext(x: { safeMessage: string; decision: PipelineResult["decisi
     tag("avoid_list", x.avoid.length ? x.avoid.map((a) => `${a.id} ${a.topic}: ${a.rule}`).join("\n") : "none"),
     tag("policy_passages", x.evidence.length ? x.evidence.map((p) => `[${p.id}] (${p.source_url}, retrieved ${p.retrieved_on}) ${p.excerpt}${p.link ? ` (portal: ${p.link})` : ""}${p.agent_note ? ` NOTE: ${p.agent_note}` : ""}`).join("\n") : "none retrieved"),
     tag("order_record", orderBlock),
+    tag("system_facts", systemFacts(d, x.lookup)),
   ].join("\n");
 }
 

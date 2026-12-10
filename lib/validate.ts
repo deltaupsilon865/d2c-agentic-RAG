@@ -69,7 +69,7 @@ export function codeChecks(v: ValidateInput): ValidationFlag[] {
 
   for (const c of draft.claims) {
     for (const id of c.evidence_ids) {
-      if (id.toUpperCase() !== "ORDER" && !ids.has(id)) add("UNKNOWN_EVIDENCE_ID", "high", `Claim cites ${id}, which was not among the retrieved passages: “${c.text}”`);
+      if (!["ORDER", "SYSTEM"].includes(id.toUpperCase()) && !ids.has(id)) add("UNKNOWN_EVIDENCE_ID", "high", `Claim cites ${id}, which was not among the retrieved passages: “${c.text}”`);
     }
     if (c.kind !== "general" && c.evidence_ids.length === 0) add("UNCITED_CLAIM", "high", `No evidence for ${c.kind} claim: “${c.text}”`);
     if (c.kind === "order" && !order) add("ORDER_FACT_UNVERIFIED", "high", `Order fact stated but the order was not verified: “${c.text}”`);

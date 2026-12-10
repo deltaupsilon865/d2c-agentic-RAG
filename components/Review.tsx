@@ -16,7 +16,9 @@ function Cited({ text }: { text: string }) {
         return m[1]
           .split(/,\s*/)
           .map((id, j) =>
-            /^order$/i.test(id) ? (
+            /^system$/i.test(id) ? (
+              <span key={`${i}-${j}`} className="chip order" title="What the system checked (lookup status, policy coverage)">System</span>
+            ) : /^order$/i.test(id) ? (
               <a key={`${i}-${j}`} className="chip order" href="#order-record">Order</a>
             ) : (
               <a key={`${i}-${j}`} className="chip" href={`/policy#${id}`} target="_blank" rel="noreferrer">{id}</a>

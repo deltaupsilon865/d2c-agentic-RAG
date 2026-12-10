@@ -461,6 +461,17 @@
         "pricing_disclaimer"
       ],
       "excerpt": "Prices and availability of the products and services provided or offered on the website are subject to change without prior notice and at the sole discretion of the company."
+    },
+    {
+      "id": "FAQ-24",
+      "page": "FAQ",
+      "source_url": "https://plumgoodness.com/pages/faqs",
+      "retrieved_on": "2026-12-10",
+      "section": "Where can I see order summary and invoice?",
+      "tags": [
+        "order_identification"
+      ],
+      "excerpt": "Once your order is placed, you will receive an order confirmation email and whatsapp message."
     }
   ],
   "conflicts": [
@@ -479,8 +490,6 @@
       ],
       "forbidden_phrases": [
         "no additional charge",
-        
-        
         "extra charge applies"
       ]
     },

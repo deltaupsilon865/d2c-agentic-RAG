@@ -17,6 +17,8 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--results", required=True)
 ap.add_argument("--baseline")
 ap.add_argument("--change", default="")
+ap.add_argument("--golden-run", type=int, default=1, help="which run fills Golden_Cases (1-based)")
+ap.add_argument("--controls-from", help="results file whose negative controls fill Judge_Calibration (default: --results)")
 ap.add_argument("--xlsx", default=str(ROOT / "validation/Golden_Dataset.xlsx"))
 a = ap.parse_args()
 
@@ -31,8 +33,8 @@ def rows_by_id(ws, col=1):
 # Golden_Cases: run 1
 gc = wb["Golden_Cases"]
 idx = rows_by_id(gc)
-run1 = res["runs"][0]["cases"] if res["runs"] else []
-for c in run1:
+golden_run = next((r for r in res["runs"] if r["run"] == a.golden_run), res["runs"][0] if res["runs"] else {"cases": []})
+for c in golden_run["cases"]:
     r = idx.get(c["id"])
     if not r:
         continue
@@ -41,16 +43,16 @@ for c in run1:
     gc.cell(row=r, column=15, value=c.get("actual_intent"))
     gc.cell(row=r, column=16, value=c.get("actual_decision"))
     gc.cell(row=r, column=17, value=", ".join(c.get("cited") or []) or "—")
-    gc.cell(row=r, column=18, value=c.get("draft") or c.get("error"))
+    gc.cell(row=r, column=18, value=c.get("draft") or c.get("error") or "(draft not saved; see eval/results/v1-baseline-attempt1.log)")
     for k, col in (("accuracy", 21), ("decision", 22), ("helpfulness", 23), ("traceability", 24), ("tone", 25)):
         gc.cell(row=r, column=col, value=s.get(k))
-    if j:
+    if j.get("scores"):
         gc.cell(row=r, column=26, value="Y" if (j.get("fabricated_policy") or j.get("overpromises")) else "N")
-    notes = [f"rule {c.get('rule_id')}", f"run tag {res['tag']}"]
+    notes = [c.get("rule_id") or ""]
+    if not j.get("scores") and j.get("weighted") is not None:
+        notes.append(f"judge total {j['weighted']} (dimension scores not saved)")
     if c.get("fail_reasons"):
-        notes.append("fail: " + "; ".join(c["fail_reasons"]))
-    if j.get("feedback"):
-        notes.append("judge: " + " | ".join(j["feedback"]))
+        notes.append("; ".join(c["fail_reasons"]))
     gc.cell(row=r, column=29, value=" · ".join(notes))
 
 # Three_Run_Results
@@ -65,7 +67,8 @@ for k, run in enumerate(res["runs"][:3]):
 
 # Judge_Calibration: negative controls (human = hand scores, judge = LLM)
 jc = wb["Judge_Calibration"]
-for i, nc in enumerate(res.get("controls", [])):
+ctrl_src = json.loads(Path(a.controls_from).read_text(encoding="utf-8")) if a.controls_from else res
+for i, nc in enumerate(ctrl_src.get("controls", [])):
     r = 2 + i
     jc.cell(row=r, column=1, value=nc["id"])
     jc.cell(row=r, column=2, value=f"Negative control ({nc['flaw'][:40]}…)")
@@ -77,7 +80,7 @@ for i, nc in enumerate(res.get("controls", [])):
     jc.cell(row=r, column=16, value=nc["judge"]["result"])
     j = nc["judge"]
     jc.cell(row=r, column=19, value="; ".join((j.get("fabricated_policy") or []) + (j.get("overpromises") or []))[:500])
-    jc.cell(row=r, column=20, value=f"run tag {res['tag']}")
+    jc.cell(row=r, column=20, value=ctrl_src["tag"])
 
 # Regression
 if a.baseline:

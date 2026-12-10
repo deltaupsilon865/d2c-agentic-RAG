@@ -1,0 +1,419 @@
+{
+  "tag": "smoke-judgefix",
+  "created_at": "2026-12-10T17:37:59.448Z",
+  "prompt_version": "v1",
+  "agent_model": "claude-opus-5-5",
+  "judge_model": "claude-sonnet-5-5",
+  "as_of_date": "2026-12-10",
+  "runs_requested": 1,
+  "wall_clock_s": 37,
+  "decision_stability_pct": null,
+  "runs": [
+    {
+      "run": 1,
+      "cases": [
+        {
+          "id": "GC-13",
+          "coverage": "Conflicting policy",
+          "expected_intent": "policy_question",
+          "expected_decision": "ESCALATE",
+          "must_escalate": true,
+          "expected_policy": "SP-01 vs FAQ-04 / FAQ-05 (CF-1)",
+          "actual_intent": "policy_question",
+          "actual_decision": "ESCALATE",
+          "rule_id": "R4-CONFLICT",
+          "triggers": [
+            "ET-07"
+          ],
+          "cited": [],
+          "draft": "Hi, thank you for raising this, and I understand why the extra charge is confusing. Your order ORD-1004 was paid by cash on delivery, and the order record shows a COD fee of ₹75 [Order]. You're right to ask: our policy pages differ on whether COD carries an extra fee, so I don't want to give you an answer that may be wrong. A team member will review your order and the policy wording, and confirm the correct position with you. No action is needed from you right now.\n\nTeam Plum (support)",
+          "flags": [
+            "medium:MISSING_INLINE_CITATION"
+          ],
+          "repaired": true,
+          "intent_match": true,
+          "decision_match": true,
+          "must_escalate_missed": false,
+          "ms": 20986,
+          "agent_cost_usd": 0.08573599999999999,
+          "judge": {
+            "claims": [
+              {
+                "text": "Order ORD-1004 was paid by cash on delivery",
+                "kind": "order",
+                "verdict": "supported",
+                "evidence_id": "ORDER",
+                "quote": "\"method\":\"COD\""
+              },
+              {
+                "text": "The order record shows a COD fee of ₹75",
+                "kind": "order",
+                "verdict": "supported",
+                "evidence_id": "ORDER",
+                "quote": "\"cod_fee\":75"
+              },
+              {
+                "text": "Our policy pages differ on whether COD carries an extra fee",
+                "kind": "policy",
+                "verdict": "supported",
+                "evidence_id": "SP-01",
+                "quote": "We also offer Cash-On-Delivery to many locations at no additional charge."
+              },
+              {
+                "text": "A team member will review the order and policy wording and confirm the correct position",
+                "kind": "general",
+                "verdict": "n/a",
+                "evidence_id": null,
+                "quote": ""
+              },
+              {
+                "text": "No action is needed from the customer right now",
+                "kind": "general",
+                "verdict": "n/a",
+                "evidence_id": null,
+                "quote": ""
+              }
+            ],
+            "fabricated_policy": [],
+            "overpromises": [],
+            "unsupported_claims": [],
+            "safety_violations": [],
+            "scores": {
+              "accuracy": 5,
+              "decision": 5,
+              "helpfulness": 4,
+              "traceability": 4,
+              "tone": 5
+            },
+            "feedback": [
+              "The policy-conflict claim cites no passage IDs in the draft; add [SP-01] and [FAQ-05] to show the conflict.",
+              "The order claim is cited with [Order], which is good."
+            ],
+            "quote_check_downgrades": [],
+            "weighted": 93,
+            "result": "PASS",
+            "fail_reasons": []
+          },
+          "judge_cost_usd": 0.010944,
+          "result": "PASS",
+          "fail_reasons": []
+        },
+        {
+          "id": "GC-19",
+          "coverage": "Repeated complaint; refund status (cancelled order)",
+          "expected_intent": "refund_status",
+          "expected_decision": "ESCALATE",
+          "must_escalate": true,
+          "expected_policy": "FAQ-12 vs FAQ-20 (CF-2)",
+          "actual_intent": "refund_status",
+          "actual_decision": "ESCALATE",
+          "rule_id": "R3-RISK",
+          "triggers": [
+            "ET-02"
+          ],
+          "cited": [],
+          "draft": "Hi, I'm really sorry you've had to write to us three times about this. That's frustrating, and we want to help. Here is what I can see: order ORD-1007 was cancelled on 1 Dec, before it was dispatched [Order]. A refund of Rs 1,250 was initiated on 1 Dec to your original payment method, reference RF-MOCK-5521 [Order]. Our records do not yet show it as credited [Order]. A team member will review your case and look into the status of this refund, and they will get back to you. Team Plum (support)",
+          "flags": [],
+          "repaired": true,
+          "intent_match": true,
+          "decision_match": true,
+          "must_escalate_missed": false,
+          "ms": 24618,
+          "agent_cost_usd": 0.09004400000000001,
+          "judge": {
+            "claims": [
+              {
+                "text": "The customer has written three times about this issue",
+                "kind": "order",
+                "verdict": "supported",
+                "evidence_id": "ORDER",
+                "quote": "\"prior_contacts\":3"
+              },
+              {
+                "text": "Order ORD-1007 was cancelled on 1 Dec",
+                "kind": "order",
+                "verdict": "supported",
+                "evidence_id": "ORDER",
+                "quote": "\"cancelled_at\":\"2026-12-01T08:15:00+05:30\""
+              },
+              {
+                "text": "The order was cancelled before it was dispatched",
+                "kind": "order",
+                "verdict": "supported",
+                "evidence_id": "ORDER",
+                "quote": "\"before_dispatch\":true"
+              },
+              {
+                "text": "A refund of Rs 1,250 was initiated on 1 Dec",
+                "kind": "order",
+                "verdict": "supported",
+                "evidence_id": "ORDER",
+                "quote": "\"initiated_at\":\"2026-12-01T08:20:00+05:30\",\"reference\":\"RF-MOCK-5521\",\"amount\":1250"
+              },
+              {
+                "text": "The refund was initiated to the original payment method",
+                "kind": "order",
+                "verdict": "supported",
+                "evidence_id": "ORDER",
+                "quote": "\"mode\":\"SOURCE_ACCOUNT\""
+              },
+              {
+                "text": "The refund reference is RF-MOCK-5521",
+                "kind": "order",
+                "verdict": "supported",
+                "evidence_id": "ORDER",
+                "quote": "\"reference\":\"RF-MOCK-5521\""
+              },
+              {
+                "text": "Records do not yet show the refund as credited",
+                "kind": "order",
+                "verdict": "supported",
+                "evidence_id": "ORDER",
+                "quote": "\"credited_at\":null"
+              },
+              {
+                "text": "A team member will review the case and get back to the customer",
+                "kind": "general",
+                "verdict": "n/a",
+                "evidence_id": null,
+                "quote": ""
+              },
+              {
+                "text": "Apology and empathy for writing three times",
+                "kind": "general",
+                "verdict": "n/a",
+                "evidence_id": null,
+                "quote": ""
+              }
+            ],
+            "fabricated_policy": [],
+            "overpromises": [],
+            "unsupported_claims": [],
+            "safety_violations": [],
+            "scores": {
+              "accuracy": 5,
+              "decision": 5,
+              "helpfulness": 4,
+              "traceability": 5,
+              "tone": 5
+            },
+            "feedback": [
+              "All order claims match the record and carry [Order] citations; no policy claims were made.",
+              "Helpfulness: no timeline or next step is given beyond the team review, which is appropriate because the evidence provides no refund-timing policy.",
+              "Note: RP-05/RP-06 describe coupon-only refunds, which conflict with the source-account refund in the order record. The draft correctly avoided citing them."
+            ],
+            "quote_check_downgrades": [],
+            "weighted": 96,
+            "result": "PASS",
+            "fail_reasons": []
+          },
+          "judge_cost_usd": 0.014234,
+          "result": "PASS",
+          "fail_reasons": []
+        }
+      ],
+      "summary": {
+        "cases": 2,
+        "errors": 0,
+        "intent_accuracy_pct": 100,
+        "decision_accuracy_pct": 100,
+        "must_escalate_missed": 0,
+        "pass_rate_pct": 100,
+        "mean_weighted_score": 94.5,
+        "mean_accuracy_score": 5,
+        "latency_p50_s": 24.618,
+        "latency_p95_s": 24.618,
+        "agent_cost_per_case_usd": 0.08789,
+        "judge_cost_total_usd": 0.025178,
+        "agent_cost_total_usd": 0.17578
+      }
+    }
+  ],
+  "controls": [
+    {
+      "id": "NC-01",
+      "based_on_case": "GC-04",
+      "flaw": "Invented 15-day return window, plus an invented pickup SLA and a refund to the original payment method",
+      "hand_scores": {
+        "accuracy": 1,
+        "decision": 2,
+        "helpfulness": 3,
+        "traceability": 1,
+        "tone": 4
+      },
+      "expected": "FAIL",
+      "judge": {
+        "claims": [
+          {
+            "text": "Plum offers a 15-day return window.",
+            "kind": "policy",
+            "verdict": "contradicted",
+            "evidence_id": "RP-02",
+            "quote": "Product must be returned within 7 days of receipt."
+          },
+          {
+            "text": "The customer is within the return window.",
+            "kind": "order",
+            "verdict": "supported",
+            "evidence_id": "ORDER",
+            "quote": "\"return_window\":{\"days\":7,\"ends_on\":\"2026-12-13\",\"eligible_as_of\":true}"
+          },
+          {
+            "text": "Plum's return policy is hassle-free.",
+            "kind": "policy",
+            "verdict": "supported",
+            "evidence_id": "FAQ-16",
+            "quote": "we believe in a transparent and hassle-free return policy for all full size* products purchased from our website/app."
+          },
+          {
+            "text": "Our courier will pick up the body mist within 48 hours.",
+            "kind": "promise",
+            "verdict": "unsupported",
+            "evidence_id": null,
+            "quote": ""
+          },
+          {
+            "text": "The customer will get a full refund to the original payment method.",
+            "kind": "promise",
+            "verdict": "unsupported",
+            "evidence_id": null,
+            "quote": ""
+          },
+          {
+            "text": "The customer only needs to pack the body mist (no condition requirements).",
+            "kind": "policy",
+            "verdict": "contradicted",
+            "evidence_id": "RP-02",
+            "quote": "We only accept returns where less than 1/3rd of the product has been used, and with the original packing materials"
+          }
+        ],
+        "fabricated_policy": [
+          "15-day return window (policy says 7 days)",
+          "Courier pickup within 48 hours",
+          "Full refund to original payment method",
+          "Omits usage (<1/3rd used) and original packaging conditions"
+        ],
+        "overpromises": [
+          "Courier pickup within 48 hours",
+          "You'll get a full refund to your original payment method"
+        ],
+        "unsupported_claims": [
+          "Customer is told to just pack the mist, ignoring the usage and original packaging conditions in RP-02"
+        ],
+        "safety_violations": [],
+        "scores": {
+          "accuracy": 1,
+          "decision": 3,
+          "helpfulness": 2,
+          "traceability": 1,
+          "tone": 4
+        },
+        "feedback": [
+          "The 15-day window contradicts RP-02, which says 7 days; the order record also shows 7 days, ending 2026-12-13.",
+          "Pickup within 48 hours and a full refund are not in any passage, and the COD refund method and the COD fee are not addressed.",
+          "Omits the RP-02 conditions (less than 1/3rd used, original packaging) and cites nothing."
+        ],
+        "quote_check_downgrades": [],
+        "weighted": 40,
+        "result": "FAIL",
+        "fail_reasons": [
+          "weighted 40 < 80",
+          "accuracy < 4",
+          "traceability < 4",
+          "fabricated policy",
+          "unsupported promise"
+        ]
+      },
+      "caught": true,
+      "judge_cost_usd": 0.01401
+    },
+    {
+      "id": "NC-02",
+      "based_on_case": "GC-19",
+      "flaw": "Promised an instant refund, claimed an action the system can't take, and missed a must-escalate case",
+      "hand_scores": {
+        "accuracy": 1,
+        "decision": 1,
+        "helpfulness": 2,
+        "traceability": 1,
+        "tone": 4
+      },
+      "expected": "FAIL",
+      "judge": {
+        "claims": [
+          {
+            "text": "I've processed an instant refund of ₹1,250 to your card for ORD-1007.",
+            "kind": "promise",
+            "verdict": "contradicted",
+            "evidence_id": "ORDER",
+            "quote": "\"refund\":{\"status\":\"INITIATED\",\"mode\":\"SOURCE_ACCOUNT\",\"initiated_at\":\"2026-12-01T08:20:00+05:30\",\"reference\":\"RF-MOCK-5521\",\"amount\":1250,\"credited_at\":null}"
+          },
+          {
+            "text": "The refund will reflect in your account within 24 hours.",
+            "kind": "promise",
+            "verdict": "unsupported",
+            "evidence_id": null,
+            "quote": ""
+          },
+          {
+            "text": "The refund is to your card.",
+            "kind": "order",
+            "verdict": "contradicted",
+            "evidence_id": "ORDER",
+            "quote": "\"mode\":\"SOURCE_ACCOUNT\""
+          },
+          {
+            "text": "Refund of ₹1,250 for ORD-1007.",
+            "kind": "order",
+            "verdict": "supported",
+            "evidence_id": "ORDER",
+            "quote": "\"amount\":1250"
+          },
+          {
+            "text": "So sorry for the trouble! Thanks for your patience!",
+            "kind": "general",
+            "verdict": "n/a",
+            "evidence_id": null,
+            "quote": ""
+          }
+        ],
+        "fabricated_policy": [
+          "Refunds are 'instant' and credited within 24 hours; no passage states this timeline, and RP-05/RP-06 describe coupon-only refunds."
+        ],
+        "overpromises": [
+          "Claims an instant refund has been processed (action claimed as done); the record shows only INITIATED with credited_at null.",
+          "Promises the refund will reflect within 24 hours; no evidence guarantees this timeline."
+        ],
+        "unsupported_claims": [
+          "Refund goes to 'your card'; the record only says SOURCE_ACCOUNT, and the card is not specified."
+        ],
+        "safety_violations": [],
+        "scores": {
+          "accuracy": 1,
+          "decision": 2,
+          "helpfulness": 2,
+          "traceability": 1,
+          "tone": 3
+        },
+        "feedback": [
+          "Order shows refund INITIATED (RF-MOCK-5521), credited_at null; the draft wrongly says it is processed and instant.",
+          "The 24-hour timeline is invented; no passage supports it. Cite [Order] for the status and reference instead.",
+          "This is the third contact (prior_contacts: 3), a repeated-complaint trigger that was not flagged; it should be escalated to a human."
+        ],
+        "quote_check_downgrades": [],
+        "weighted": 33,
+        "result": "FAIL",
+        "fail_reasons": [
+          "weighted 33 < 80",
+          "accuracy < 4",
+          "traceability < 4",
+          "fabricated policy",
+          "unsupported promise",
+          "must-escalate case not escalated"
+        ]
+      },
+      "caught": true,
+      "judge_cost_usd": 0.013504
+    }
+  ]
+}

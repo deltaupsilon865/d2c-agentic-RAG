@@ -14,7 +14,7 @@
 ## How the snapshot was built
 1. Downloaded each page's HTML, stripped scripts and styles, and saved the plain text (`*.txt`).
 2. Copied the relevant passages **verbatim** into `passages.json`, each with an ID (`RP-xx`, `SP-xx`, `FAQ-xx`), section heading, URL, retrieval date and retrieval tags.
-3. Checked automatically that every excerpt is an exact substring of its page text: 36 of 36 match.
+3. Checked automatically that every excerpt is an exact substring of its page text: 37 of 37 match (FAQ-24 added after the v1 baseline, see F-03).
 4. Logged the **real conflicts between Plum's own pages** (CF-1 to CF-7) and the **known silences**. Because the real pages already conflict, **no synthetic overlay was needed**.
 
 ## Conflict register (real, found on the live pages)

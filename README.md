@@ -26,9 +26,10 @@ anything.
 | `lib/orderTool.ts` | Read-only mock order lookup (`not_found`, `invalid_id`; `ORD-9999` → tool error) |
 | `lib/validate.ts` | Code checks: numbers/dates against evidence, overpromises, sensitive-data asks, RTO-vs-return, conflicted facts |
 | `lib/triggers.ts` | Regex backstop for must-escalate signals, plus card/OTP redaction |
-| `prompts/v1.ts` | Versioned prompts (classifier, drafter, claim checker) |
-| `eval/runEval.ts`, `eval/judge.ts` | Golden-set runner + LLM judge (bonus) |
-| `data/policy_snapshot/` | `passages.json` (36 verbatim excerpts, 7 conflicts, known silences), `SOURCES.md`, raw page copies |
+| `prompts/v1.ts`, `prompts/v2.ts` | Versioned prompts (classifier, drafter, claim checker); v2 = fix F-03 |
+| `eval/runEval.ts`, `eval/judge.ts`, `eval/rejudge.ts` | Golden-set runner, LLM judge (bonus), judge-only re-scoring |
+| `eval/results/` | Real run results: `v1-baseline.json` (3 runs), `v2.json` (fix), `rejudge/`, smoke tests |
+| `data/policy_snapshot/` | `passages.json` (37 verbatim excerpts, 7 conflicts, known silences), `SOURCES.md`, raw page copies |
 | `data/orders.mock.json` | 8 mock orders covering every lifecycle state the brief asks for |
 | `data/golden_cases.json`, `data/sample_inputs.json` | 23 golden cases + 2 negative controls; console samples |
 | `docs/Intent_Document.docx` | Intent document (2 pages) |
@@ -89,6 +90,9 @@ python tools/fill_results_xlsx.py --results eval/results/v1-baseline.json
 npm run eval -- --runs 1 --tag v2 --prompt v2
 python tools/fill_results_xlsx.py --results eval/results/v2.json --baseline eval/results/v1-baseline.json --change "what changed"
 ```
+Other options: `--cases GC-01,GC-02` (subset), `--run-number 3` (resume a stopped multi-run eval as run 3),
+`--skip-controls`, `--no-judge`. Results are checkpointed after every case. To re-score saved drafts with the current
+judge only (no agent calls): `npx tsx eval/rejudge.ts --from eval/results/<file>.json --cases GC-06 --tag <name>`.
 Results JSON lands in `eval/results/` and shows on `/evals`. Commit them so the deployed page shows them too.
 Rough cost: about 4–6 Opus calls per case plus 1 Sonnet judge call. Check `agent_cost_per_case_usd` after the
 first run before launching 3×.

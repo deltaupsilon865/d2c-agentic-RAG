@@ -11,7 +11,7 @@ import path from "node:path";
 import { CONFIG } from "@/lib/config";
 import { GOLDEN } from "@/lib/data";
 import { lookupOrder } from "@/lib/orderTool";
-import { runPipeline } from "@/lib/pipeline";
+import { runPipeline, systemFacts } from "@/lib/pipeline";
 import { requiredTopics, retrieve } from "@/lib/retrieve";
 import type { Classification, Intent, OrderLookup, PipelineResult } from "@/lib/types";
 import { judge, type JudgeResult } from "./judge";
@@ -28,6 +28,9 @@ const ONLY = arg("cases")?.split(",").map((s) => s.trim());
 const NO_JUDGE = flag("no-judge");
 const CONTROLS_ONLY = flag("controls-only");
 const CONCURRENCY = Number(arg("concurrency", "3"));
+/** --run-number N labels this invocation's single run as run N (used to resume a stopped multi-run eval). */
+const RUN_NUMBER = arg("run-number") ? Number(arg("run-number")) : null;
+const SKIP_CONTROLS = flag("skip-controls");
 
 type Case = (typeof GOLDEN.cases)[number];
 interface CaseResult {
@@ -81,7 +84,7 @@ async function evalCase(c: Case): Promise<CaseResult> {
     return out;
   }
   try {
-    const j = await judge({ message: r.input.message, lookup: r.order_lookup, passages: r.policy_evidence, decision: r.decision.decision, decisionReason: r.decision.reason, triggers: r.decision.triggers.map((t) => `${t.id} ${t.label}`), draft: r.draft.reply, mustEscalate: c.must_escalate === "Y" });
+    const j = await judge({ message: r.input.message, lookup: r.order_lookup, passages: r.policy_evidence, decision: r.decision.decision, decisionReason: r.decision.reason, triggers: r.decision.triggers.map((t) => `${t.id} ${t.label}`), draft: r.draft.reply, mustEscalate: c.must_escalate === "Y", systemFacts: systemFacts(r.decision, r.order_lookup) });
     const { trace, ...rest } = j;
     out.judge = rest;
     out.judge_cost_usd = trace.cost_usd;
@@ -135,6 +138,15 @@ function summarise(cases: CaseResult[]) {
   };
 }
 
+const RESULTS_DIR = path.join(process.cwd(), "eval", "results");
+function save(payload: object) {
+  fs.mkdirSync(RESULTS_DIR, { recursive: true });
+  const file = path.join(RESULTS_DIR, `${TAG}.json`);
+  fs.writeFileSync(file, JSON.stringify(payload, null, 2));
+  return file;
+}
+const isBillingError = (e: unknown) => /credit balance|billing/i.test(String(e instanceof Error ? e.message : e));
+
 async function main() {
   if (!process.env.ANTHROPIC_API_KEY && !process.env.ANTHROPIC_AUTH_TOKEN) {
     console.error("Set ANTHROPIC_API_KEY (e.g. in .env.local) before running evals.");
@@ -144,34 +156,48 @@ async function main() {
   const started = Date.now();
   const runs: { run: number; cases: CaseResult[]; summary: ReturnType<typeof summarise> }[] = [];
   if (!CONTROLS_ONLY) {
-    for (let run = 1; run <= RUNS; run++) {
+    const firstRun = RUN_NUMBER ?? 1;
+    for (let run = firstRun; run < firstRun + RUNS; run++) {
       console.log(`\n▶ Run ${run}/${RUNS} · ${cases.length} cases · prompts ${PROMPT} · agent ${CONFIG.AGENT_MODEL} · judge ${NO_JUDGE ? "off" : CONFIG.JUDGE_MODEL}`);
+      const done: CaseResult[] = [];
       const res = await pool(cases, CONCURRENCY, async (c) => {
         const r = await evalCase(c);
+        done.push(r);
+        save(payload([...runs, { run, cases: done, summary: summarise(done) }], [], started, cases, true)); // per-case checkpoint
         console.log(`  ${r.result === "PASS" ? "✓" : "✗"} ${r.id} ${r.actual_decision ?? "ERR"} (exp ${r.expected_decision})${r.judge ? ` score ${r.judge.weighted}` : ""}${r.fail_reasons?.length ? ` · ${r.fail_reasons.join("; ")}` : ""}`);
         return r;
       });
       runs.push({ run, cases: res, summary: summarise(res) });
       console.log("  summary:", JSON.stringify(runs.at(-1)!.summary));
+      save(payload(runs, [], started, cases, true));
+      if (res.some((c) => isBillingError(c.error) || c.fail_reasons?.some((f) => /credit balance/i.test(f)))) {
+        console.error("\n✖ Stopping: Anthropic credit balance too low. Completed runs are saved; top up and re-run.");
+        process.exit(2);
+      }
     }
   }
-  const controls = NO_JUDGE ? [] : await evalControls();
+  let controls: Awaited<ReturnType<typeof evalControls>> = [];
+  if (!NO_JUDGE && !SKIP_CONTROLS) {
+    try { controls = await evalControls(); } catch (e) { console.error("controls failed:", e instanceof Error ? e.message : e); }
+  }
   for (const c of controls) console.log(`  control ${c.id}: judge ${c.judge.result} (${c.judge.weighted}) → ${c.caught ? "caught ✓" : "MISSED ✗"}`);
 
+  const file = save(payload(runs, controls, started, cases, false));
+  const st = payload(runs, controls, started, cases, false).decision_stability_pct;
+  console.log(`\nDecision stability: ${st ?? "n/a (1 run)"}%\nSaved ${file}`);
+}
+
+type RunOut = { run: number; cases: CaseResult[]; summary: ReturnType<typeof summarise> };
+function payload(runs: RunOut[], controls: unknown[], started: number, cases: Case[], partial: boolean) {
   const stability = runs.length > 1
     ? pct(cases.filter((c) => new Set(runs.map((r) => r.cases.find((x) => x.id === c.id)?.actual_decision)).size === 1).length, cases.length)
     : null;
-  const out = {
+  return {
     tag: TAG, created_at: new Date().toISOString(), prompt_version: PROMPT, agent_model: CONFIG.AGENT_MODEL,
-    judge_model: NO_JUDGE ? null : CONFIG.JUDGE_MODEL, as_of_date: CONFIG.AS_OF_DATE, runs_requested: RUNS,
+    judge_model: NO_JUDGE ? null : CONFIG.JUDGE_MODEL, as_of_date: CONFIG.AS_OF_DATE, runs_requested: RUNS, partial,
     wall_clock_s: Math.round((Date.now() - started) / 1000), decision_stability_pct: stability,
     runs, controls,
   };
-  const dir = path.join(process.cwd(), "eval", "results");
-  fs.mkdirSync(dir, { recursive: true });
-  const file = path.join(dir, `${TAG}.json`);
-  fs.writeFileSync(file, JSON.stringify(out, null, 2));
-  console.log(`\nDecision stability: ${stability ?? "n/a (1 run)"}%\nSaved ${file}`);
 }
 
 main().catch((e) => { console.error(e); process.exit(1); });

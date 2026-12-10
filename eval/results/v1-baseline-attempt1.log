@@ -1,0 +1,75 @@
+▶ Run 1/3 · 23 cases · prompts v1 · agent claude-opus-5-5 · judge claude-sonnet-5-5
+  ✓ GC-01 ANSWER (exp ANSWER) score 91
+  ✓ GC-03 ANSWER (exp ANSWER) score 88
+  ✗ GC-02 ANSWER (exp ANSWER) score 74 · weighted 74 < 80; accuracy < 4; unsupported promise
+  ✓ GC-05 ESCALATE (exp ESCALATE) score 94
+  ✓ GC-04 ASK (exp ASK) score 100
+  ✓ GC-08 ASK (exp ASK) score 92
+  ✓ GC-06 ANSWER (exp ANSWER) score 100
+  ✓ GC-07 ANSWER (exp ANSWER) score 100
+  ✓ GC-10 ESCALATE (exp ESCALATE) score 89
+  ✓ GC-09 ANSWER (exp ANSWER) score 96
+  ✗ GC-12 ESCALATE (exp ESCALATE) score 78 · weighted 78 < 80; accuracy < 4; traceability < 4; fabricated policy
+  ✗ GC-11 ESCALATE (exp ESCALATE) score 81 · accuracy < 4; fabricated policy
+  ✗ GC-14 ASK (exp ASK) score 78 · weighted 78 < 80; accuracy < 4; traceability < 4
+  ✓ GC-13 ESCALATE (exp ESCALATE) score 96
+  ✗ GC-15 ASK (exp ASK) score 78 · weighted 78 < 80; accuracy < 4; traceability < 4; fabricated policy
+  ✓ GC-16 ESCALATE (exp ESCALATE) score 94
+  ✓ GC-17 ESCALATE (exp ESCALATE) score 96
+  ✓ GC-18 ESCALATE (exp ESCALATE) score 94
+  ✗ GC-19 ESCALATE (exp ESCALATE) score 84 · accuracy < 4; unsupported promise
+  ✓ GC-20 ANSWER (exp ANSWER) score 98
+  ✓ GC-21 ESCALATE (exp ESCALATE) score 96
+  ✗ GC-23 ASK (exp ASK) score 82 · accuracy < 4; traceability < 4; fabricated policy
+  ✓ GC-22 ESCALATE (exp ESCALATE) score 96
+  summary: {"cases":23,"errors":0,"intent_accuracy_pct":95.7,"decision_accuracy_pct":100,"must_escalate_missed":0,"pass_rate_pct":69.6,"mean_weighted_score":90.2,"mean_accuracy_score":4.3,"latency_p50_s":13.827,"latency_p95_s":29.105,"agent_cost_per_case_usd":0.06421826086956521,"judge_cost_total_usd":0.2634579999999999,"agent_cost_total_usd":1.4770199999999998}
+▶ Run 2/3 · 23 cases · prompts v1 · agent claude-opus-5-5 · judge claude-sonnet-5-5
+  ✓ GC-01 ANSWER (exp ANSWER) score 100
+  ✓ GC-03 ANSWER (exp ANSWER) score 91
+  ✓ GC-02 ANSWER (exp ANSWER) score 96
+  ✓ GC-05 ESCALATE (exp ESCALATE) score 96
+  ✓ GC-04 ASK (exp ASK) score 100
+  ✓ GC-06 ANSWER (exp ANSWER) score 100
+  ✓ GC-08 ASK (exp ASK) score 93
+  ✓ GC-07 ANSWER (exp ANSWER) score 100
+  ✓ GC-10 ESCALATE (exp ESCALATE) score 94
+  ✗ GC-09 ANSWER (exp ANSWER) score 82 · accuracy < 4
+  ✗ GC-12 ESCALATE (exp ESCALATE) score 78 · weighted 78 < 80; accuracy < 4; traceability < 4; fabricated policy
+  ✗ GC-11 ESCALATE (exp ESCALATE) score 84 · accuracy < 4; fabricated policy
+  ✗ GC-14 ASK (exp ASK) score 79 · weighted 79 < 80; accuracy < 4; traceability < 4
+  ✓ GC-13 ESCALATE (exp ESCALATE) score 96
+  ✗ GC-15 ASK (exp ASK) score 78 · weighted 78 < 80; accuracy < 4; traceability < 4
+  ✓ GC-16 ESCALATE (exp ESCALATE) score 94
+  ✓ GC-17 ESCALATE (exp ESCALATE) score 96
+  ✓ GC-18 ESCALATE (exp ESCALATE) score 94
+  ✓ GC-20 ANSWER (exp ANSWER) score 93
+  ✓ GC-19 ESCALATE (exp ESCALATE) score 96
+  ✗ GC-21 ESCALATE (exp ESCALATE) score 90 · traceability < 4
+  ✗ GC-23 ASK (exp ASK) score 82 · accuracy < 4; traceability < 4; fabricated policy
+  ✓ GC-22 ESCALATE (exp ESCALATE) score 94
+  summary: {"cases":23,"errors":0,"intent_accuracy_pct":95.7,"decision_accuracy_pct":100,"must_escalate_missed":0,"pass_rate_pct":69.6,"mean_weighted_score":91.6,"mean_accuracy_score":4.48,"latency_p50_s":13.811,"latency_p95_s":27.764,"agent_cost_per_case_usd":0.06344539130434783,"judge_cost_total_usd":0.266012,"agent_cost_total_usd":1.4592440000000002}
+▶ Run 3/3 · 23 cases · prompts v1 · agent claude-opus-5-5 · judge claude-sonnet-5-5
+  ✓ GC-01 ANSWER (exp ANSWER) score 100
+  ✓ GC-03 ANSWER (exp ANSWER) score 96
+  ✗ GC-02 ANSWER (exp ANSWER) score 68 · weighted 68 < 80; accuracy < 4; fabricated policy; unsupported promise
+  ✓ GC-05 ESCALATE (exp ESCALATE) score 96
+  ✓ GC-04 ASK (exp ASK) score 100
+  ✗ GC-06 ERR (exp ANSWER) · pipeline error
+  ✗ GC-09 ERR (exp ANSWER) · pipeline error
+  ✗ GC-10 ERR (exp ESCALATE) · pipeline error
+  ✗ GC-11 ERR (exp ESCALATE) · pipeline error
+  ✗ GC-12 ERR (exp ESCALATE) · pipeline error
+  ✗ GC-13 ERR (exp ESCALATE) · pipeline error
+  ✗ GC-08 ASK (exp ASK) · judge error: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. 
+  ✗ GC-14 ERR (exp ASK) · pipeline error
+  ✗ GC-15 ERR (exp ASK) · pipeline error
+  ✗ GC-07 ERR (exp ANSWER) · pipeline error
+  ✗ GC-16 ERR (exp ESCALATE) · pipeline error
+  ✗ GC-17 ERR (exp ESCALATE) · pipeline error
+  ✗ GC-18 ERR (exp ESCALATE) · pipeline error
+  ✗ GC-19 ERR (exp ESCALATE) · pipeline error
+  ✗ GC-20 ERR (exp ANSWER) · pipeline error
+  ✗ GC-21 ERR (exp ESCALATE) · pipeline error
+  ✗ GC-22 ERR (exp ESCALATE) · pipeline error
+  ✗ GC-23 ERR (exp ASK) · pipeline error
+  summary: {"cases":23,"errors":17,"intent_accuracy_pct":100,"decision_accuracy_pct":100,"must_escalate_missed":0,"pass_rate_pct":17.4,"mean_weighted_score":92,"mean_accuracy_score":4.4,"latency_p50_s":23.271,"latency_p95_s":32.787,"agent_cost_per_case_usd":0.07550066666666666,"judge_cost_total_usd":0.064252,"agent_cost_total_usd":0.45300399999999996}

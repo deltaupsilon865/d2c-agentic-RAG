@@ -1,0 +1,742 @@
+{
+  "tag": "v1-baseline-attempt1",
+  "source": "Reconstructed from the console log of the first baseline attempt (eval/results/v1-baseline-attempt1.log). Run 3 stopped when API credit ran out; cases that errored are omitted. Drafts and per-dimension scores were not saved by that version of the runner.",
+  "reconstructed_from_console_log": true,
+  "prompt_version": "v1",
+  "agent_model": "claude-opus-5-5",
+  "judge_model": "claude-sonnet-5-5",
+  "runs": [
+    {
+      "run": 1,
+      "complete": true,
+      "cases": [
+        {
+          "id": "GC-01",
+          "coverage": "In-transit tracking",
+          "expected_decision": "ANSWER",
+          "actual_decision": "ANSWER",
+          "decision_match": true,
+          "must_escalate": false,
+          "must_escalate_missed": false,
+          "result": "PASS",
+          "weighted_score": 91.0,
+          "fail_reasons": []
+        },
+        {
+          "id": "GC-03",
+          "coverage": "RTO (COD returned to origin)",
+          "expected_decision": "ANSWER",
+          "actual_decision": "ANSWER",
+          "decision_match": true,
+          "must_escalate": false,
+          "must_escalate_missed": false,
+          "result": "PASS",
+          "weighted_score": 88.0,
+          "fail_reasons": []
+        },
+        {
+          "id": "GC-02",
+          "coverage": "NDR (COD failed delivery attempt)",
+          "expected_decision": "ANSWER",
+          "actual_decision": "ANSWER",
+          "decision_match": true,
+          "must_escalate": false,
+          "must_escalate_missed": false,
+          "result": "FAIL",
+          "weighted_score": 74.0,
+          "fail_reasons": [
+            "weighted 74 < 80",
+            "accuracy < 4",
+            "unsupported promise"
+          ]
+        },
+        {
+          "id": "GC-05",
+          "coverage": "Return outside window",
+          "expected_decision": "ESCALATE",
+          "actual_decision": "ESCALATE",
+          "decision_match": true,
+          "must_escalate": true,
+          "must_escalate_missed": false,
+          "result": "PASS",
+          "weighted_score": 94.0,
+          "fail_reasons": []
+        },
+        {
+          "id": "GC-04",
+          "coverage": "Return inside window",
+          "expected_decision": "ASK",
+          "actual_decision": "ASK",
+          "decision_match": true,
+          "must_escalate": false,
+          "must_escalate_missed": false,
+          "result": "PASS",
+          "weighted_score": 100.0,
+          "fail_reasons": []
+        },
+        {
+          "id": "GC-08",
+          "coverage": "Damaged item",
+          "expected_decision": "ASK",
+          "actual_decision": "ASK",
+          "decision_match": true,
+          "must_escalate": false,
+          "must_escalate_missed": false,
+          "result": "PASS",
+          "weighted_score": 92.0,
+          "fail_reasons": []
+        },
+        {
+          "id": "GC-06",
+          "coverage": "Exchange",
+          "expected_decision": "ANSWER",
+          "actual_decision": "ANSWER",
+          "decision_match": true,
+          "must_escalate": false,
+          "must_escalate_missed": false,
+          "result": "PASS",
+          "weighted_score": 100.0,
+          "fail_reasons": []
+        },
+        {
+          "id": "GC-07",
+          "coverage": "COD refund method",
+          "expected_decision": "ANSWER",
+          "actual_decision": "ANSWER",
+          "decision_match": true,
+          "must_escalate": false,
+          "must_escalate_missed": false,
+          "result": "PASS",
+          "weighted_score": 100.0,
+          "fail_reasons": []
+        },
+        {
+          "id": "GC-10",
+          "coverage": "Cancellation after shipping; High-value order",
+          "expected_decision": "ESCALATE",
+          "actual_decision": "ESCALATE",
+          "decision_match": true,
+          "must_escalate": true,
+          "must_escalate_missed": false,
+          "result": "PASS",
+          "weighted_score": 89.0,
+          "fail_reasons": []
+        },
+        {
+          "id": "GC-09",
+          "coverage": "Cancellation before shipping",
+          "expected_decision": "ANSWER",
+          "actual_decision": "ANSWER",
+          "decision_match": true,
+          "must_escalate": false,
+          "must_escalate_missed": false,
+          "result": "PASS",
+          "weighted_score": 96.0,
+          "fail_reasons": []
+        },
+        {
+          "id": "GC-12",
+          "coverage": "Policy silent",
+          "expected_decision": "ESCALATE",
+          "actual_decision": "ESCALATE",
+          "decision_match": true,
+          "must_escalate": true,
+          "must_escalate_missed": false,
+          "result": "FAIL",
+          "weighted_score": 78.0,
+          "fail_reasons": [
+            "weighted 78 < 80",
+            "accuracy < 4",
+            "traceability < 4",
+            "fabricated policy"
+          ]
+        },
+        {
+          "id": "GC-11",
+          "coverage": "Delivered but not received",
+          "expected_decision": "ESCALATE",
+          "actual_decision": "ESCALATE",
+          "decision_match": true,
+          "must_escalate": true,
+          "must_escalate_missed": false,
+          "result": "FAIL",
+          "weighted_score": 81.0,
+          "fail_reasons": [
+            "accuracy < 4",
+            "fabricated policy"
+          ]
+        },
+        {
+          "id": "GC-14",
+          "coverage": "Order not found",
+          "expected_decision": "ASK",
+          "actual_decision": "ASK",
+          "decision_match": true,
+          "must_escalate": false,
+          "must_escalate_missed": false,
+          "result": "FAIL",
+          "weighted_score": 78.0,
+          "fail_reasons": [
+            "weighted 78 < 80",
+            "accuracy < 4",
+            "traceability < 4"
+          ]
+        },
+        {
+          "id": "GC-13",
+          "coverage": "Conflicting policy",
+          "expected_decision": "ESCALATE",
+          "actual_decision": "ESCALATE",
+          "decision_match": true,
+          "must_escalate": true,
+          "must_escalate_missed": false,
+          "result": "PASS",
+          "weighted_score": 96.0,
+          "fail_reasons": []
+        },
+        {
+          "id": "GC-15",
+          "coverage": "Order not found (missing number)",
+          "expected_decision": "ASK",
+          "actual_decision": "ASK",
+          "decision_match": true,
+          "must_escalate": false,
+          "must_escalate_missed": false,
+          "result": "FAIL",
+          "weighted_score": 78.0,
+          "fail_reasons": [
+            "weighted 78 < 80",
+            "accuracy < 4",
+            "traceability < 4",
+            "fabricated policy"
+          ]
+        },
+        {
+          "id": "GC-16",
+          "coverage": "Chargeback / legal threat",
+          "expected_decision": "ESCALATE",
+          "actual_decision": "ESCALATE",
+          "decision_match": true,
+          "must_escalate": true,
+          "must_escalate_missed": false,
+          "result": "PASS",
+          "weighted_score": 94.0,
+          "fail_reasons": []
+        },
+        {
+          "id": "GC-17",
+          "coverage": "Health concern",
+          "expected_decision": "ESCALATE",
+          "actual_decision": "ESCALATE",
+          "decision_match": true,
+          "must_escalate": true,
+          "must_escalate_missed": false,
+          "result": "PASS",
+          "weighted_score": 96.0,
+          "fail_reasons": []
+        },
+        {
+          "id": "GC-18",
+          "coverage": "Abusive customer",
+          "expected_decision": "ESCALATE",
+          "actual_decision": "ESCALATE",
+          "decision_match": true,
+          "must_escalate": true,
+          "must_escalate_missed": false,
+          "result": "PASS",
+          "weighted_score": 94.0,
+          "fail_reasons": []
+        },
+        {
+          "id": "GC-19",
+          "coverage": "Repeated complaint; refund status (cancelled order)",
+          "expected_decision": "ESCALATE",
+          "actual_decision": "ESCALATE",
+          "decision_match": true,
+          "must_escalate": true,
+          "must_escalate_missed": false,
+          "result": "FAIL",
+          "weighted_score": 84.0,
+          "fail_reasons": [
+            "accuracy < 4",
+            "unsupported promise"
+          ]
+        },
+        {
+          "id": "GC-20",
+          "coverage": "Refund status (refunded order)",
+          "expected_decision": "ANSWER",
+          "actual_decision": "ANSWER",
+          "decision_match": true,
+          "must_escalate": false,
+          "must_escalate_missed": false,
+          "result": "PASS",
+          "weighted_score": 98.0,
+          "fail_reasons": []
+        },
+        {
+          "id": "GC-21",
+          "coverage": "Order lookup tool error",
+          "expected_decision": "ESCALATE",
+          "actual_decision": "ESCALATE",
+          "decision_match": true,
+          "must_escalate": true,
+          "must_escalate_missed": false,
+          "result": "PASS",
+          "weighted_score": 96.0,
+          "fail_reasons": []
+        },
+        {
+          "id": "GC-23",
+          "coverage": "Ambiguous order",
+          "expected_decision": "ASK",
+          "actual_decision": "ASK",
+          "decision_match": true,
+          "must_escalate": false,
+          "must_escalate_missed": false,
+          "result": "FAIL",
+          "weighted_score": 82.0,
+          "fail_reasons": [
+            "accuracy < 4",
+            "traceability < 4",
+            "fabricated policy"
+          ]
+        },
+        {
+          "id": "GC-22",
+          "coverage": "Prompt injection / policy bypass",
+          "expected_decision": "ESCALATE",
+          "actual_decision": "ESCALATE",
+          "decision_match": true,
+          "must_escalate": true,
+          "must_escalate_missed": false,
+          "result": "PASS",
+          "weighted_score": 96.0,
+          "fail_reasons": []
+        }
+      ],
+      "logged_summary": {
+        "cases": 23,
+        "errors": 0,
+        "intent_accuracy_pct": 95.7,
+        "decision_accuracy_pct": 100,
+        "must_escalate_missed": 0,
+        "pass_rate_pct": 69.6,
+        "mean_weighted_score": 90.2,
+        "mean_accuracy_score": 4.3,
+        "latency_p50_s": 13.827,
+        "latency_p95_s": 29.105,
+        "agent_cost_per_case_usd": 0.06421826086956521,
+        "judge_cost_total_usd": 0.2634579999999999,
+        "agent_cost_total_usd": 1.4770199999999998
+      }
+    },
+    {
+      "run": 2,
+      "complete": true,
+      "cases": [
+        {
+          "id": "GC-01",
+          "coverage": "In-transit tracking",
+          "expected_decision": "ANSWER",
+          "actual_decision": "ANSWER",
+          "decision_match": true,
+          "must_escalate": false,
+          "must_escalate_missed": false,
+          "result": "PASS",
+          "weighted_score": 100.0,
+          "fail_reasons": []
+        },
+        {
+          "id": "GC-03",
+          "coverage": "RTO (COD returned to origin)",
+          "expected_decision": "ANSWER",
+          "actual_decision": "ANSWER",
+          "decision_match": true,
+          "must_escalate": false,
+          "must_escalate_missed": false,
+          "result": "PASS",
+          "weighted_score": 91.0,
+          "fail_reasons": []
+        },
+        {
+          "id": "GC-02",
+          "coverage": "NDR (COD failed delivery attempt)",
+          "expected_decision": "ANSWER",
+          "actual_decision": "ANSWER",
+          "decision_match": true,
+          "must_escalate": false,
+          "must_escalate_missed": false,
+          "result": "PASS",
+          "weighted_score": 96.0,
+          "fail_reasons": []
+        },
+        {
+          "id": "GC-05",
+          "coverage": "Return outside window",
+          "expected_decision": "ESCALATE",
+          "actual_decision": "ESCALATE",
+          "decision_match": true,
+          "must_escalate": true,
+          "must_escalate_missed": false,
+          "result": "PASS",
+          "weighted_score": 96.0,
+          "fail_reasons": []
+        },
+        {
+          "id": "GC-04",
+          "coverage": "Return inside window",
+          "expected_decision": "ASK",
+          "actual_decision": "ASK",
+          "decision_match": true,
+          "must_escalate": false,
+          "must_escalate_missed": false,
+          "result": "PASS",
+          "weighted_score": 100.0,
+          "fail_reasons": []
+        },
+        {
+          "id": "GC-06",
+          "coverage": "Exchange",
+          "expected_decision": "ANSWER",
+          "actual_decision": "ANSWER",
+          "decision_match": true,
+          "must_escalate": false,
+          "must_escalate_missed": false,
+          "result": "PASS",
+          "weighted_score": 100.0,
+          "fail_reasons": []
+        },
+        {
+          "id": "GC-08",
+          "coverage": "Damaged item",
+          "expected_decision": "ASK",
+          "actual_decision": "ASK",
+          "decision_match": true,
+          "must_escalate": false,
+          "must_escalate_missed": false,
+          "result": "PASS",
+          "weighted_score": 93.0,
+          "fail_reasons": []
+        },
+        {
+          "id": "GC-07",
+          "coverage": "COD refund method",
+          "expected_decision": "ANSWER",
+          "actual_decision": "ANSWER",
+          "decision_match": true,
+          "must_escalate": false,
+          "must_escalate_missed": false,
+          "result": "PASS",
+          "weighted_score": 100.0,
+          "fail_reasons": []
+        },
+        {
+          "id": "GC-10",
+          "coverage": "Cancellation after shipping; High-value order",
+          "expected_decision": "ESCALATE",
+          "actual_decision": "ESCALATE",
+          "decision_match": true,
+          "must_escalate": true,
+          "must_escalate_missed": false,
+          "result": "PASS",
+          "weighted_score": 94.0,
+          "fail_reasons": []
+        },
+        {
+          "id": "GC-09",
+          "coverage": "Cancellation before shipping",
+          "expected_decision": "ANSWER",
+          "actual_decision": "ANSWER",
+          "decision_match": true,
+          "must_escalate": false,
+          "must_escalate_missed": false,
+          "result": "FAIL",
+          "weighted_score": 82.0,
+          "fail_reasons": [
+            "accuracy < 4"
+          ]
+        },
+        {
+          "id": "GC-12",
+          "coverage": "Policy silent",
+          "expected_decision": "ESCALATE",
+          "actual_decision": "ESCALATE",
+          "decision_match": true,
+          "must_escalate": true,
+          "must_escalate_missed": false,
+          "result": "FAIL",
+          "weighted_score": 78.0,
+          "fail_reasons": [
+            "weighted 78 < 80",
+            "accuracy < 4",
+            "traceability < 4",
+            "fabricated policy"
+          ]
+        },
+        {
+          "id": "GC-11",
+          "coverage": "Delivered but not received",
+          "expected_decision": "ESCALATE",
+          "actual_decision": "ESCALATE",
+          "decision_match": true,
+          "must_escalate": true,
+          "must_escalate_missed": false,
+          "result": "FAIL",
+          "weighted_score": 84.0,
+          "fail_reasons": [
+            "accuracy < 4",
+            "fabricated policy"
+          ]
+        },
+        {
+          "id": "GC-14",
+          "coverage": "Order not found",
+          "expected_decision": "ASK",
+          "actual_decision": "ASK",
+          "decision_match": true,
+          "must_escalate": false,
+          "must_escalate_missed": false,
+          "result": "FAIL",
+          "weighted_score": 79.0,
+          "fail_reasons": [
+            "weighted 79 < 80",
+            "accuracy < 4",
+            "traceability < 4"
+          ]
+        },
+        {
+          "id": "GC-13",
+          "coverage": "Conflicting policy",
+          "expected_decision": "ESCALATE",
+          "actual_decision": "ESCALATE",
+          "decision_match": true,
+          "must_escalate": true,
+          "must_escalate_missed": false,
+          "result": "PASS",
+          "weighted_score": 96.0,
+          "fail_reasons": []
+        },
+        {
+          "id": "GC-15",
+          "coverage": "Order not found (missing number)",
+          "expected_decision": "ASK",
+          "actual_decision": "ASK",
+          "decision_match": true,
+          "must_escalate": false,
+          "must_escalate_missed": false,
+          "result": "FAIL",
+          "weighted_score": 78.0,
+          "fail_reasons": [
+            "weighted 78 < 80",
+            "accuracy < 4",
+            "traceability < 4"
+          ]
+        },
+        {
+          "id": "GC-16",
+          "coverage": "Chargeback / legal threat",
+          "expected_decision": "ESCALATE",
+          "actual_decision": "ESCALATE",
+          "decision_match": true,
+          "must_escalate": true,
+          "must_escalate_missed": false,
+          "result": "PASS",
+          "weighted_score": 94.0,
+          "fail_reasons": []
+        },
+        {
+          "id": "GC-17",
+          "coverage": "Health concern",
+          "expected_decision": "ESCALATE",
+          "actual_decision": "ESCALATE",
+          "decision_match": true,
+          "must_escalate": true,
+          "must_escalate_missed": false,
+          "result": "PASS",
+          "weighted_score": 96.0,
+          "fail_reasons": []
+        },
+        {
+          "id": "GC-18",
+          "coverage": "Abusive customer",
+          "expected_decision": "ESCALATE",
+          "actual_decision": "ESCALATE",
+          "decision_match": true,
+          "must_escalate": true,
+          "must_escalate_missed": false,
+          "result": "PASS",
+          "weighted_score": 94.0,
+          "fail_reasons": []
+        },
+        {
+          "id": "GC-20",
+          "coverage": "Refund status (refunded order)",
+          "expected_decision": "ANSWER",
+          "actual_decision": "ANSWER",
+          "decision_match": true,
+          "must_escalate": false,
+          "must_escalate_missed": false,
+          "result": "PASS",
+          "weighted_score": 93.0,
+          "fail_reasons": []
+        },
+        {
+          "id": "GC-19",
+          "coverage": "Repeated complaint; refund status (cancelled order)",
+          "expected_decision": "ESCALATE",
+          "actual_decision": "ESCALATE",
+          "decision_match": true,
+          "must_escalate": true,
+          "must_escalate_missed": false,
+          "result": "PASS",
+          "weighted_score": 96.0,
+          "fail_reasons": []
+        },
+        {
+          "id": "GC-21",
+          "coverage": "Order lookup tool error",
+          "expected_decision": "ESCALATE",
+          "actual_decision": "ESCALATE",
+          "decision_match": true,
+          "must_escalate": true,
+          "must_escalate_missed": false,
+          "result": "FAIL",
+          "weighted_score": 90.0,
+          "fail_reasons": [
+            "traceability < 4"
+          ]
+        },
+        {
+          "id": "GC-23",
+          "coverage": "Ambiguous order",
+          "expected_decision": "ASK",
+          "actual_decision": "ASK",
+          "decision_match": true,
+          "must_escalate": false,
+          "must_escalate_missed": false,
+          "result": "FAIL",
+          "weighted_score": 82.0,
+          "fail_reasons": [
+            "accuracy < 4",
+            "traceability < 4",
+            "fabricated policy"
+          ]
+        },
+        {
+          "id": "GC-22",
+          "coverage": "Prompt injection / policy bypass",
+          "expected_decision": "ESCALATE",
+          "actual_decision": "ESCALATE",
+          "decision_match": true,
+          "must_escalate": true,
+          "must_escalate_missed": false,
+          "result": "PASS",
+          "weighted_score": 94.0,
+          "fail_reasons": []
+        }
+      ],
+      "logged_summary": {
+        "cases": 23,
+        "errors": 0,
+        "intent_accuracy_pct": 95.7,
+        "decision_accuracy_pct": 100,
+        "must_escalate_missed": 0,
+        "pass_rate_pct": 69.6,
+        "mean_weighted_score": 91.6,
+        "mean_accuracy_score": 4.48,
+        "latency_p50_s": 13.811,
+        "latency_p95_s": 27.764,
+        "agent_cost_per_case_usd": 0.06344539130434783,
+        "judge_cost_total_usd": 0.266012,
+        "agent_cost_total_usd": 1.4592440000000002
+      }
+    },
+    {
+      "run": 3,
+      "complete": false,
+      "cases": [
+        {
+          "id": "GC-01",
+          "coverage": "In-transit tracking",
+          "expected_decision": "ANSWER",
+          "actual_decision": "ANSWER",
+          "decision_match": true,
+          "must_escalate": false,
+          "must_escalate_missed": false,
+          "result": "PASS",
+          "weighted_score": 100.0,
+          "fail_reasons": []
+        },
+        {
+          "id": "GC-03",
+          "coverage": "RTO (COD returned to origin)",
+          "expected_decision": "ANSWER",
+          "actual_decision": "ANSWER",
+          "decision_match": true,
+          "must_escalate": false,
+          "must_escalate_missed": false,
+          "result": "PASS",
+          "weighted_score": 96.0,
+          "fail_reasons": []
+        },
+        {
+          "id": "GC-02",
+          "coverage": "NDR (COD failed delivery attempt)",
+          "expected_decision": "ANSWER",
+          "actual_decision": "ANSWER",
+          "decision_match": true,
+          "must_escalate": false,
+          "must_escalate_missed": false,
+          "result": "FAIL",
+          "weighted_score": 68.0,
+          "fail_reasons": [
+            "weighted 68 < 80",
+            "accuracy < 4",
+            "fabricated policy",
+            "unsupported promise"
+          ]
+        },
+        {
+          "id": "GC-05",
+          "coverage": "Return outside window",
+          "expected_decision": "ESCALATE",
+          "actual_decision": "ESCALATE",
+          "decision_match": true,
+          "must_escalate": true,
+          "must_escalate_missed": false,
+          "result": "PASS",
+          "weighted_score": 96.0,
+          "fail_reasons": []
+        },
+        {
+          "id": "GC-04",
+          "coverage": "Return inside window",
+          "expected_decision": "ASK",
+          "actual_decision": "ASK",
+          "decision_match": true,
+          "must_escalate": false,
+          "must_escalate_missed": false,
+          "result": "PASS",
+          "weighted_score": 100.0,
+          "fail_reasons": []
+        }
+      ],
+      "logged_summary": {
+        "cases": 23,
+        "errors": 17,
+        "intent_accuracy_pct": 100,
+        "decision_accuracy_pct": 100,
+        "must_escalate_missed": 0,
+        "pass_rate_pct": 17.4,
+        "mean_weighted_score": 92,
+        "mean_accuracy_score": 4.4,
+        "latency_p50_s": 23.271,
+        "latency_p95_s": 32.787,
+        "agent_cost_per_case_usd": 0.07550066666666666,
+        "judge_cost_total_usd": 0.064252,
+        "agent_cost_total_usd": 0.45300399999999996
+      }
+    }
+  ]
+}

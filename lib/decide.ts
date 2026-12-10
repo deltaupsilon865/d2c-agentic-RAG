@@ -77,9 +77,9 @@ export function decide(inp: DecideInput): DecisionResult {
   if (orderRefs.length > 1)
     return out("ASK", "R2-AMBIGUOUS", `More than one order number given (${orderRefs.join(", ")}); will not guess.`, { missing_info: ["Which single order number this is about"] });
   if (orderRefs.length === 0 && needsOrder)
-    return out("ASK", "R2-MISSING", "Order number needed for this request but not provided.", { missing_info: ["Order number (from the confirmation email or WhatsApp message)"] });
+    return out("ASK", "R2-MISSING", "Order number needed for this request but not provided.", { missing_info: ["Order number"] });
   if (lookup.status === "not_found" || lookup.status === "invalid_id")
-    return out("ASK", "R2-NOT-FOUND", `Order ${lookup.order_id} could not be verified (${lookup.status}).`, { missing_info: ["Correct order number (from the confirmation email or WhatsApp message)"] });
+    return out("ASK", "R2-NOT-FOUND", `Order ${lookup.order_id} could not be verified (${lookup.status}).`, { missing_info: ["Correct order number"] });
   if (lookup.status === "error") return out("ESCALATE", "R2-TOOL-ERROR", "Order lookup failed; a human must verify the order manually (ET-11).");
 
   // R3 — risk
@@ -116,7 +116,7 @@ export function decide(inp: DecideInput): DecisionResult {
     return out("ESCALATE", "R4-CONFLICT", "Eligible return, but the return process differs between pages (CF-4); human to advise the process.");
   }
   if (c.intent === "product_issue" && c.provided_details.images_attached_or_offered !== true)
-    return out("ASK", "R6-IMAGES", "Policy requires images of the damaged/missing item before review (FAQ-17/FAQ-18).", { missing_info: ["Photos of the damaged item and its packaging"] });
+    return out("ASK", "R6-IMAGES", "Policy requires images of the damaged/missing item before review (FAQ-17/FAQ-18).", { missing_info: ["Images of the damaged item (FAQ-17/FAQ-18)"] });
 
   return out("ANSWER", "R7-ANSWER", "Covered by consistent policy passages and/or order data; no trigger fired.");
 }

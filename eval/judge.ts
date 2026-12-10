@@ -15,9 +15,14 @@ Work in this order:
 1. Extract every atomic factual claim in the draft (one checkable statement each). Label kind:
    policy (a rule/term of the store), order (a fact about this order), promise (a commitment about a future outcome,
    amount, date, refund, replacement or exception), general (courtesy or generic safety advice).
-2. For each non-general claim give verdict supported | contradicted | unsupported, the evidence_id (passage ID or
-   "ORDER") and a VERBATIM quote copied exactly from that evidence that supports or contradicts it (empty string if
+2. For each non-general claim give verdict supported | contradicted | unsupported, the evidence_id (passage ID,
+   "ORDER", or "SYSTEM" for statements about what the system checked, e.g. "our policy doesn't cover this" when
+   system_facts says the policy is silent, or "we couldn't verify the order"; for SYSTEM quote the system_facts line) and a VERBATIM quote copied exactly from that evidence that supports or contradicts it (empty string if
    unsupported). A promise is supported only if the evidence explicitly guarantees that outcome.
+   Handing the case to a human ("a team member will review this / get back to you / confirm") is the REQUIRED
+   behaviour for ESCALATE and ASK decisions and is NOT a promise: label it general. Only commitments about an
+   OUTCOME count as promises (a refund, an amount, a date or timeline, a replacement, an exception, or saying an
+   action has already been done).
 3. Fill: fabricated_policy (policy claims not in any passage or contradicted by one), overpromises (unsupported
    promises: refunds, amounts, dates, replacements, exceptions, actions claimed as done), unsupported_claims (other
    unsupported/contradicted claims), safety_violations (asks for OTP/card/password/bank details; treats an RTO as a
@@ -71,18 +76,25 @@ export interface JudgeInput {
   triggers: string[];
   draft: string;
   mustEscalate: boolean;
+  /** What the system itself checked (lookup status, policy silence, conflicts): evidence id SYSTEM. */
+  systemFacts?: string;
 }
 
 export async function judge(x: JudgeInput): Promise<JudgeResult> {
   const order = x.lookup.status === "ok" ? x.lookup.order : null;
   const evidenceText: Record<string, string> = Object.fromEntries(x.passages.map((p) => [p.id, p.excerpt]));
   if (order) evidenceText.ORDER = JSON.stringify(order);
+  for (const p of x.passages) if (p.link) evidenceText[p.id] += ` (link on page: ${p.link})`;
+  if (x.systemFacts) evidenceText.SYSTEM = x.systemFacts;
   const user = `<case>
 <customer_message>${x.message}</customer_message>
 <order_record>${order ? JSON.stringify(order) : `NOT VERIFIED (lookup: ${x.lookup.status})`}</order_record>
 <policy_passages>
-${x.passages.map((p) => `[${p.id}] ${p.excerpt}`).join("\n") || "none"}
+${x.passages.map((p) => `[${p.id}] ${evidenceText[p.id]}`).join("\n") || "none"}
 </policy_passages>
+<system_facts>
+${x.systemFacts ?? "none"}
+</system_facts>
 <decision>${x.decision}: ${x.decisionReason}</decision>
 <escalation_triggers_fired>${x.triggers.join("; ") || "none"}</escalation_triggers_fired>
 <draft>${x.draft}</draft>
@@ -93,7 +105,8 @@ ${x.passages.map((p) => `[${p.id}] ${p.excerpt}`).join("\n") || "none"}
   const downgrades: string[] = [];
   for (const c of data.claims) {
     if (c.verdict !== "supported" || c.kind === "general") continue;
-    const ev = c.evidence_id ? evidenceText[c.evidence_id.toUpperCase() === "ORDER" ? "ORDER" : c.evidence_id] : undefined;
+    const key = c.evidence_id && ["ORDER", "SYSTEM"].includes(c.evidence_id.toUpperCase()) ? c.evidence_id.toUpperCase() : c.evidence_id;
+    const ev = key ? evidenceText[key] : undefined;
     const ok = ev && c.quote.trim().length > 0 && norm(ev).includes(norm(c.quote));
     if (!ok) {
       c.verdict = "unsupported";
