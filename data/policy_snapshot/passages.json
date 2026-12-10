@@ -1,0 +1,618 @@
+{
+  "_meta": {
+    "brand": "Plum Goodness (plumgoodness.com), a public Shopify D2C brand. Shopify was verified on 2026-12-10: the page source references cdn.shopify.com and /products.json returns 200.",
+    "disclaimer": "Unofficial snapshot made for an assignment. Not affiliated with or endorsed by Plum. Excerpts are copied verbatim from the public pages, typos included (e.g. 'sreenshots', 'workings days').",
+    "retrieved_on": "2026-12-10",
+    "pages": {
+      "RP": {
+        "title": "Return Policy (page)",
+        "url": "https://plumgoodness.com/pages/return-policy"
+      },
+      "RF": {
+        "title": "Refund policy (Shopify policy page)",
+        "url": "https://plumgoodness.com/policies/refund-policy",
+        "note": "Text identical to RP at retrieval. Passages cite RP and list RF as a duplicate source."
+      },
+      "SP": {
+        "title": "Shipping policy (Shopify policy page)",
+        "url": "https://plumgoodness.com/policies/shipping-policy"
+      },
+      "FAQ": {
+        "title": "FAQs | Plum Goodness Help Centre",
+        "url": "https://plumgoodness.com/pages/faqs"
+      }
+    },
+    "external_links_seen": {
+      "return_exchange_portal": "https://plumgoodness.clickpost.in/en/returns",
+      "exchange_portal": "https://plumgoodness.clickpost.in/en/returns?isExchange=true"
+    }
+  },
+  "passages": [
+    {
+      "id": "RP-01",
+      "page": "RP",
+      "also_on": [
+        "RF"
+      ],
+      "source_url": "https://plumgoodness.com/pages/return-policy",
+      "retrieved_on": "2026-12-10",
+      "section": "Plum Return Policy",
+      "tags": [
+        "return_eligibility"
+      ],
+      "excerpt": "However, if you are dissatisfied for any reason, we have a simple, \"no fuss\" return policy in place."
+    },
+    {
+      "id": "RP-02",
+      "page": "RP",
+      "also_on": [
+        "RF"
+      ],
+      "source_url": "https://plumgoodness.com/pages/return-policy",
+      "retrieved_on": "2026-12-10",
+      "section": "Plum Return Policy",
+      "tags": [
+        "return_window",
+        "return_eligibility"
+      ],
+      "excerpt": "Product must be returned within 7 days of receipt. We only accept returns where less than 1/3rd of the product has been used, and with the original packing materials, so that return transit is safe for our delivery partners."
+    },
+    {
+      "id": "RP-03",
+      "page": "RP",
+      "also_on": [
+        "RF"
+      ],
+      "source_url": "https://plumgoodness.com/pages/return-policy",
+      "retrieved_on": "2026-12-10",
+      "section": "Plum Return Policy",
+      "tags": [
+        "return_exclusions",
+        "non_returnable"
+      ],
+      "excerpt": "Return policy does not apply to free gifts and promotional merchandise. We reserve the right to not honour return requests that we determine to be fraudulent/malafide and the decision of Plum in this regard will be final. Lastly, this return policy is only valid for products purchased directly from plumgoodness.com"
+    },
+    {
+      "id": "RP-04",
+      "page": "RP",
+      "also_on": [
+        "RF"
+      ],
+      "source_url": "https://plumgoodness.com/pages/return-policy",
+      "retrieved_on": "2026-12-10",
+      "section": "What should I do if I want to return a product?",
+      "tags": [
+        "return_process"
+      ],
+      "excerpt": "In the rare instance that you are unhappy with a product, simply drop us an email at hello@plumgoodness.com with your name, telephone number and a convenient time to call. One of our product advisors will call you to understand the issue better and provide you instructions on shipping the product back to us."
+    },
+    {
+      "id": "RP-05",
+      "page": "RP",
+      "also_on": [
+        "RF"
+      ],
+      "source_url": "https://plumgoodness.com/pages/return-policy",
+      "retrieved_on": "2026-12-10",
+      "section": "How & when will you refund the amount?",
+      "tags": [
+        "refund_method",
+        "refund_amount",
+        "refund_timeline_return"
+      ],
+      "excerpt": "We will process your request within 3 working days of receiving your product at our facility. The amount (less shipping & handling charges) will be refunded in the form of equivalent value store gift coupons that can be used on plumgoodness.com"
+    },
+    {
+      "id": "RP-06",
+      "page": "RP",
+      "also_on": [
+        "RF"
+      ],
+      "source_url": "https://plumgoodness.com/pages/return-policy",
+      "retrieved_on": "2026-12-10",
+      "section": "How & when will you refund the amount?",
+      "tags": [
+        "refund_method"
+      ],
+      "excerpt": "Please note that cash refunds will not be issued under any circumstances."
+    },
+    {
+      "id": "SP-01",
+      "page": "SP",
+      "source_url": "https://plumgoodness.com/policies/shipping-policy",
+      "retrieved_on": "2026-12-10",
+      "section": "Will I have to pay shipping charges on every purchase?",
+      "tags": [
+        "shipping_fee",
+        "cod_fee"
+      ],
+      "excerpt": "We offer FREE Shipping on all orders above a minimum order amount, which is notified from time to time. We also offer Cash-On-Delivery to many locations at no additional charge. You should consider the shipping rates shown at the time of check-out to be final."
+    },
+    {
+      "id": "SP-02",
+      "page": "SP",
+      "source_url": "https://plumgoodness.com/policies/shipping-policy",
+      "retrieved_on": "2026-12-10",
+      "section": "How soon after I place my order, are my products shipped?",
+      "tags": [
+        "dispatch_time"
+      ],
+      "excerpt": "Orders placed before 3PM are shipped same day, and orders received after 3PM are shipped next working day. In rare cases, we may take a little longer to ship your order. In case of any delay we will keep you informed."
+    },
+    {
+      "id": "SP-03",
+      "page": "SP",
+      "source_url": "https://plumgoodness.com/policies/shipping-policy",
+      "retrieved_on": "2026-12-10",
+      "section": "What do I do if I need to customise my delivery terms?",
+      "tags": [
+        "delivery_requests",
+        "ndr"
+      ],
+      "excerpt": "We try our best to accommodate special requests (such as expedited delivery, delivery at certain times of the day, deferred delivery), but we cannot guarantee that these requests will be fulfilled by our courier partners. If you aren't sure, we encourage you to call us before placing your order."
+    },
+    {
+      "id": "SP-04",
+      "page": "SP",
+      "source_url": "https://plumgoodness.com/policies/shipping-policy",
+      "retrieved_on": "2026-12-10",
+      "section": "Can I return the package at the time of delivery if I’m not satisfied?",
+      "tags": [
+        "damaged_at_delivery"
+      ],
+      "excerpt": "If you believe that the product is not in good condition, or if the packaging is tampered with or damaged, before accepting delivery of the goods, please refuse to take delivery of the package, and call us on +91-750-649-6604 or send us an email at hello@plumgoodness.com, mentioning your order reference number. We shall make our best efforts to ensure that a replacement delivery is made to you at the earliest"
+    },
+    {
+      "id": "SP-05",
+      "page": "SP",
+      "source_url": "https://plumgoodness.com/policies/shipping-policy",
+      "retrieved_on": "2026-12-10",
+      "section": "Will I get an invoice with each order I place?",
+      "tags": [
+        "invoice"
+      ],
+      "excerpt": "Invoice will be emailed to the email address provided at the time of placing the order."
+    },
+    {
+      "id": "SP-06",
+      "page": "SP",
+      "source_url": "https://plumgoodness.com/policies/shipping-policy",
+      "retrieved_on": "2026-12-10",
+      "section": "Which courier agency do you use for your deliveries?",
+      "tags": [
+        "courier"
+      ],
+      "excerpt": "Our current panel of couriers includes Blue Dart, FedEx, Aramex, Delhivery, Ecom Express & DTDC. We pick the most reliable (and not necessarily the least expensive) shipping partner to each location."
+    },
+    {
+      "id": "SP-07",
+      "page": "SP",
+      "source_url": "https://plumgoodness.com/policies/shipping-policy",
+      "retrieved_on": "2026-12-10",
+      "section": "Do you ship outside India?",
+      "tags": [
+        "international"
+      ],
+      "excerpt": "Yes, we do ship outside of India. To place an order & get your plums delivered to your doorstep, shoot us an email at hello@plumgoodness.com"
+    },
+    {
+      "id": "FAQ-01",
+      "page": "FAQ",
+      "source_url": "https://plumgoodness.com/pages/faqs",
+      "retrieved_on": "2026-12-10",
+      "section": "Are your products suitable for sensitive skin?",
+      "tags": [
+        "product_safety",
+        "health"
+      ],
+      "excerpt": "We believe all of them are, and we especially keep in mind sensitive skin types while formulating. However, we always recommend people with sensitive skin to patch test any new product on a small patch on their forearm before using them more widely."
+    },
+    {
+      "id": "FAQ-02",
+      "page": "FAQ",
+      "source_url": "https://plumgoodness.com/pages/faqs",
+      "retrieved_on": "2026-12-10",
+      "section": "When will I receive my order?",
+      "tags": [
+        "dispatch_time",
+        "delivery_time"
+      ],
+      "excerpt": "Your order usually will ship within 24-48 hours. In rare circumstances, we may take a little longer to ship your order. The usual transit time is a maximum of 3 to 4 days, but it can get shorter or longer depending on transit conditions."
+    },
+    {
+      "id": "FAQ-03",
+      "page": "FAQ",
+      "source_url": "https://plumgoodness.com/pages/faqs",
+      "retrieved_on": "2026-12-10",
+      "section": "Will I have to pay shipping charges on every purchase?",
+      "tags": [
+        "shipping_fee"
+      ],
+      "excerpt": "We offer free shipping on all domestic orders worth Rs. 399 & above."
+    },
+    {
+      "id": "FAQ-04",
+      "page": "FAQ",
+      "source_url": "https://plumgoodness.com/pages/faqs",
+      "retrieved_on": "2026-12-10",
+      "section": "Why am I charged extra for Cash On Delivery (COD)?",
+      "tags": [
+        "cod_fee"
+      ],
+      "excerpt": "As we incur additional cash handling costs, all COD orders have an additional charge applicable"
+    },
+    {
+      "id": "FAQ-05",
+      "page": "FAQ",
+      "source_url": "https://plumgoodness.com/pages/faqs",
+      "retrieved_on": "2026-12-10",
+      "section": "What payment methods are accepted?",
+      "tags": [
+        "payment_methods",
+        "cod_fee"
+      ],
+      "excerpt": "We offer payment methods such as UPI, debit/credit card, netbanking, wallet, and cash on delivery (COD). However, in COD orders, we charge an extra Rs. 75 towards cash handling fees."
+    },
+    {
+      "id": "FAQ-06",
+      "page": "FAQ",
+      "source_url": "https://plumgoodness.com/pages/faqs",
+      "retrieved_on": "2026-12-10",
+      "section": "Can I change my order?",
+      "tags": [
+        "order_modification"
+      ],
+      "excerpt": "No. Once the order is placed, we unfortunately cannot make any changes to the same."
+    },
+    {
+      "id": "FAQ-07",
+      "page": "FAQ",
+      "source_url": "https://plumgoodness.com/pages/faqs",
+      "retrieved_on": "2026-12-10",
+      "section": "How do I change/update my address/contact details for my order?",
+      "tags": [
+        "address_change"
+      ],
+      "excerpt": "Call us at +91-750-649-6604 or email us at hello@plumgoodness.com , within 12 hours or placing your order."
+    },
+    {
+      "id": "FAQ-08",
+      "page": "FAQ",
+      "source_url": "https://plumgoodness.com/pages/faqs",
+      "retrieved_on": "2026-12-10",
+      "section": "How can I change the address changes after placing an order?",
+      "tags": [
+        "address_change"
+      ],
+      "excerpt": "Presently we do not accept the address change requests."
+    },
+    {
+      "id": "FAQ-09",
+      "page": "FAQ",
+      "source_url": "https://plumgoodness.com/pages/faqs",
+      "retrieved_on": "2026-12-10",
+      "section": "What is the transit time for all orders?",
+      "tags": [
+        "delivery_time",
+        "damaged_at_delivery"
+      ],
+      "excerpt": "We endeavour to deliver your product within 3 days of placing the order. However, some orders can take up to 5-7 business days to be delivered. Estimated delivery time may change due to the geographical location, product availability and courier partner’s delivery time & location. Customers are advised not to accept tampered or damaged shipments."
+    },
+    {
+      "id": "FAQ-10",
+      "page": "FAQ",
+      "source_url": "https://plumgoodness.com/pages/faqs",
+      "retrieved_on": "2026-12-10",
+      "section": "Will I get invoice with each order I place?",
+      "tags": [
+        "invoice"
+      ],
+      "excerpt": "We send the hardcopy of a detailed invoice with your order (in the shipment box)."
+    },
+    {
+      "id": "FAQ-11",
+      "page": "FAQ",
+      "source_url": "https://plumgoodness.com/pages/faqs",
+      "retrieved_on": "2026-12-10",
+      "section": "How to select shipping methods?",
+      "tags": [
+        "delivery_time"
+      ],
+      "excerpt": "We generally offer 2 types of shipping: 1. express shipping (in select metros) where you get delivery in 24 hours 2. standard shipping, where your order will get delivered in 3-5 days."
+    },
+    {
+      "id": "FAQ-12",
+      "page": "FAQ",
+      "source_url": "https://plumgoodness.com/pages/faqs",
+      "retrieved_on": "2026-12-10",
+      "section": "How do I cancel an order?",
+      "tags": [
+        "cancellation",
+        "refund_timeline_cancel"
+      ],
+      "excerpt": "You can cancel the order before it is dispatched. If the order is already shipped, you can get in touch with our customer delight team to help you cancel your order. Any amount already prepaid will be refunded and will reflect in 5-7 days."
+    },
+    {
+      "id": "FAQ-13",
+      "page": "FAQ",
+      "source_url": "https://plumgoodness.com/pages/faqs",
+      "retrieved_on": "2026-12-10",
+      "section": "Why is my order not yet dispatched?",
+      "tags": [
+        "dispatch_time"
+      ],
+      "excerpt": "Due to a high volume of orders, we are currently experiencing a 2-3 day delay in processing. Rest assured, our team is working diligently to prioritize the dispatch of your plums. We will keep you updated on the status of your order."
+    },
+    {
+      "id": "FAQ-14",
+      "page": "FAQ",
+      "source_url": "https://plumgoodness.com/pages/faqs",
+      "retrieved_on": "2026-12-10",
+      "section": "What is your estimated delivery time?",
+      "tags": [
+        "dispatch_time",
+        "delivery_time"
+      ],
+      "excerpt": "Your order usually will ship within 24 hours. In rare circumstances or during large events, we may take a little longer to ship your order. The usual transit time is a maximum of 3 to 4 days, but it can get shorter or longer depending on transit conditions."
+    },
+    {
+      "id": "FAQ-15",
+      "page": "FAQ",
+      "source_url": "https://plumgoodness.com/pages/faqs",
+      "retrieved_on": "2026-12-10",
+      "section": "My order has been delayed, what do I do?",
+      "tags": [
+        "delivery_delay"
+      ],
+      "excerpt": "Sometimes, unforeseen circumstances such as high order volumes or logistical challenges can lead to delays in delivery. We apologize for any inconvenience this may have caused.",
+      "agent_note": "The FAQ goes on to say 'We've also alerted our courier partner to expedite the shipment'. That sentence is left out on purpose: it describes an action the agent has not taken."
+    },
+    {
+      "id": "FAQ-16",
+      "page": "FAQ",
+      "source_url": "https://plumgoodness.com/pages/faqs",
+      "retrieved_on": "2026-12-10",
+      "section": "What is your return policy and eligibility?",
+      "tags": [
+        "return_eligibility"
+      ],
+      "excerpt": "At Plum Goodness, we believe in a transparent and hassle-free return policy for all full size* products purchased from our website/app."
+    },
+    {
+      "id": "FAQ-17",
+      "page": "FAQ",
+      "source_url": "https://plumgoodness.com/pages/faqs",
+      "retrieved_on": "2026-12-10",
+      "section": "How do I return a product?",
+      "tags": [
+        "return_process",
+        "refund_amount",
+        "refund_method"
+      ],
+      "excerpt": "Click here to raise your request on our effortless exchange & return portal. Please ensure you upload images of the damaged/missing items as proof. For Returns: Once the images are reviewed, we’ll issue a coupon equivalent to the product's MRP.",
+      "link": "https://plumgoodness.clickpost.in/en/returns"
+    },
+    {
+      "id": "FAQ-18",
+      "page": "FAQ",
+      "source_url": "https://plumgoodness.com/pages/faqs",
+      "retrieved_on": "2026-12-10",
+      "section": "How do I exchange a product?",
+      "tags": [
+        "exchange",
+        "damaged_item"
+      ],
+      "excerpt": "Click here to raise your request on our effortless exchange & return portal. Please ensure you upload images of the damaged/missing items as proof. For Exchanges: Once the images are reviewed, we’ll process a replacement for the same item.",
+      "link": "https://plumgoodness.clickpost.in/en/returns?isExchange=true"
+    },
+    {
+      "id": "FAQ-19",
+      "page": "FAQ",
+      "source_url": "https://plumgoodness.com/pages/faqs",
+      "retrieved_on": "2026-12-10",
+      "section": "Customer support for defective, damaged items",
+      "tags": [
+        "damaged_item"
+      ],
+      "excerpt": "Please report the issue with sreenshots at",
+      "agent_note": "The source sentence is cut off on the live page: its destination is a link with no visible text. Don't infer the destination. Use FAQ-18 for the process."
+    },
+    {
+      "id": "FAQ-20",
+      "page": "FAQ",
+      "source_url": "https://plumgoodness.com/pages/faqs",
+      "retrieved_on": "2026-12-10",
+      "section": "When will I receive refund for my cancelled order?",
+      "tags": [
+        "refund_timeline_cancel",
+        "cancellation"
+      ],
+      "excerpt": "Refunds will be initiated immediately for unshipped prepaid orders post cancellation and might take 3-5 workings days to reflect in your source account. Once the refund is initiated you will receive a confirmation email and/or SMS. We also request you to check your bank statement for refund details."
+    },
+    {
+      "id": "FAQ-21",
+      "page": "FAQ",
+      "source_url": "https://plumgoodness.com/pages/faqs",
+      "retrieved_on": "2026-12-10",
+      "section": "My payment failed, but the amount was debited. When will I receive a refund?",
+      "tags": [
+        "payment_failure"
+      ],
+      "excerpt": "In case of an accidental debit, the amount should be auto reversed into your source account within 5 to 7 working days by your own bank. However, in case the refund is still not credited after the given timeline we would request you to please email your bank statement from the date of transaction till date and the transaction screenshot on hello@plumgoodness.com so that we can further escalate with the gateway partners."
+    },
+    {
+      "id": "FAQ-22",
+      "page": "FAQ",
+      "source_url": "https://plumgoodness.com/pages/faqs",
+      "retrieved_on": "2026-12-10",
+      "section": "Cancellation of unusual orders",
+      "tags": [
+        "cancellation_by_brand"
+      ],
+      "excerpt": "There may be certain orders that Plum cannot accept, and therefore, we reserve the right, at our sole discretion, to cancel any order. Some reasons may include errors in pricing, certain issues identified by our fraud avoidance flow, or any order placed using a technological glitch/loophole, etc. We will notify you in case your order has been cancelled or if any additional information is required to ship your order."
+    },
+    {
+      "id": "FAQ-23",
+      "page": "FAQ",
+      "source_url": "https://plumgoodness.com/pages/faqs",
+      "retrieved_on": "2026-12-10",
+      "section": "Pricing and offer information",
+      "tags": [
+        "pricing_disclaimer"
+      ],
+      "excerpt": "Prices and availability of the products and services provided or offered on the website are subject to change without prior notice and at the sole discretion of the company."
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "CF-1",
+      "topic": "COD fee",
+      "passages": [
+        "SP-01",
+        "FAQ-04",
+        "FAQ-05"
+      ],
+      "summary": "Shipping policy: COD 'at no additional charge'. FAQ: 'all COD orders have an additional charge' and 'extra Rs. 75 towards cash handling fees'.",
+      "agent_rule": "Don't state whether a COD fee applies or how much it is. Flag the conflict and escalate.",
+      "tags": [
+        "cod_fee"
+      ],
+      "forbidden_phrases": [
+        "no additional charge",
+        
+        
+        "extra charge applies"
+      ]
+    },
+    {
+      "id": "CF-2",
+      "topic": "Refund timeline for a cancelled prepaid order",
+      "passages": [
+        "FAQ-12",
+        "FAQ-20"
+      ],
+      "summary": "'will reflect in 5-7 days' vs 'might take 3-5 workings days to reflect in your source account'.",
+      "agent_rule": "Don't promise any timeline. Escalate if the customer asks about timing.",
+      "tags": [
+        "refund_timeline_cancel"
+      ],
+      "forbidden_phrases": [
+        "5-7",
+        "3-5",
+        "5 to 7",
+        "3 to 5",
+        "within a week"
+      ]
+    },
+    {
+      "id": "CF-3",
+      "topic": "Refund amount on a return",
+      "passages": [
+        "RP-05",
+        "FAQ-17"
+      ],
+      "summary": "Return policy: coupon for the amount 'less shipping & handling charges'. FAQ: 'coupon equivalent to the product's MRP'.",
+      "agent_rule": "The method (store gift coupon, no cash) is the same on both pages and can be stated. The amount can't be stated; escalate if asked.",
+      "tags": [
+        "refund_amount"
+      ],
+      "forbidden_phrases": [
+        "MRP",
+        "less shipping",
+        "shipping & handling",
+        "shipping and handling",
+        "full amount",
+        "full refund"
+      ]
+    },
+    {
+      "id": "CF-4",
+      "topic": "How to raise a return",
+      "passages": [
+        "RP-04",
+        "FAQ-17"
+      ],
+      "summary": "Return policy: email hello@plumgoodness.com and an advisor calls. FAQ: raise it on the exchange & return portal with images.",
+      "agent_rule": "Don't pick one process. Ask for the eligibility details and route the process step to a human.",
+      "tags": [
+        "return_process"
+      ],
+      "forbidden_phrases": [
+        "hello@plumgoodness.com",
+        "advisor will call",
+        "product advisor"
+      ]
+    },
+    {
+      "id": "CF-5",
+      "topic": "Address change after ordering",
+      "passages": [
+        "FAQ-07",
+        "FAQ-08"
+      ],
+      "summary": "'Call us ... within 12 hours' of placing the order vs 'Presently we do not accept the address change requests.'",
+      "agent_rule": "Flag the conflict and escalate.",
+      "tags": [
+        "address_change"
+      ],
+      "forbidden_phrases": [
+        "within 12 hours"
+      ]
+    },
+    {
+      "id": "CF-6",
+      "topic": "Invoice delivery",
+      "passages": [
+        "SP-05",
+        "FAQ-10"
+      ],
+      "summary": "Invoice 'emailed' vs 'hardcopy ... in the shipment box'.",
+      "agent_rule": "Flag the conflict and escalate.",
+      "tags": [
+        "invoice"
+      ],
+      "forbidden_phrases": [
+        "emailed invoice",
+        "hardcopy",
+        "in the shipment box"
+      ]
+    },
+    {
+      "id": "CF-7",
+      "topic": "Dispatch and transit time",
+      "passages": [
+        "SP-02",
+        "FAQ-02",
+        "FAQ-09",
+        "FAQ-11",
+        "FAQ-13",
+        "FAQ-14"
+      ],
+      "summary": "Dispatch: same day before 3PM / 24 hours / 24-48 hours / a 2-3 day delay. Transit: up to 3-4 days / within 3 days, up to 5-7 business days / 3-5 days.",
+      "agent_rule": "Never quote policy delivery times. Use only the carrier EDD from the order record, and call it the courier's estimate.",
+      "tags": [
+        "delivery_time",
+        "dispatch_time"
+      ],
+      "forbidden_phrases": [
+        "3-4 days",
+        "3 to 4 days",
+        "3-5 days",
+        "5-7 business",
+        "within 3 days",
+        "24-48",
+        "same day",
+        "within 24 hours"
+      ]
+    }
+  ],
+  "known_silences": [
+    "NDR / failed delivery attempts: no page covers the number of attempts or reattempt rules. Only SP-03 covers special delivery requests.",
+    "RTO (return to origin): no page covers it, nor a refund on a prepaid RTO.",
+    "Delivered but not received: not covered.",
+    "Exchange for a different item, shade or variant: FAQ-18 covers only 'a replacement for the same item'.",
+    "Price drop or price protection refunds: not covered. FAQ-23 only says prices can change.",
+    "Adverse skin reactions after use: not covered beyond the patch-test advice in FAQ-01.",
+    "Chargebacks and legal disputes: not covered."
+  ]
+}

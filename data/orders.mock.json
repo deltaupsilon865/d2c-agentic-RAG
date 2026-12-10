@@ -1,0 +1,198 @@
+{
+  "_meta": {
+    "label": "MOCK DATA: fictional orders for an assignment. No real customers, names, phones or addresses.",
+    "policy_context": "Plum Goodness public policies (see data/policy_snapshot). The orders, SKUs, prices and AWBs are invented.",
+    "as_of_date": "2026-12-10",
+    "currency": "INR",
+    "return_window_days": 7,
+    "return_window_source": "RP-02 ('within 7 days of receipt'). Receipt is taken to be fulfillment.delivered_at (assumption A4).",
+    "high_value_threshold_inr": 5000,
+    "high_value_source": "Assumption A6: no Plum policy defines 'high value'.",
+    "simulated_tool_behaviour": {
+      "found": "returns {status:'ok', order:{...}}",
+      "unknown order id": "returns {status:'not_found'}",
+      "ORD-9999": "returns {status:'error', error:'UPSTREAM_TIMEOUT'}: simulated tool failure",
+      "malformed id (not matching ^ORD-\\d{4}$)": "returns {status:'invalid_id'}"
+    }
+  },
+  "orders": [
+    {
+      "order_id": "ORD-1001",
+      "_mock": true,
+      "scenario": "Prepaid, in transit, high value",
+      "customer": {"name": "Mock Customer A", "email": "customer.a@example.com", "phone": "+91-90000-00001", "prior_contacts": 0},
+      "placed_at": "2026-12-07T11:20:00+05:30",
+      "payment": {"method": "PREPAID", "status": "PAID", "amount_paid": 6890, "cod_fee": 0},
+      "items": [
+        {"sku": "MOCK-GIFT-01", "name": "Skincare Gift Set (Large)", "qty": 2, "unit_price": 2995, "is_free_gift": false, "full_size": true},
+        {"sku": "MOCK-MIST-01", "name": "Body Mist 150ml", "qty": 1, "unit_price": 900, "is_free_gift": false, "full_size": true}
+      ],
+      "order_total": 6890,
+      "fulfillment": {
+        "status": "IN_TRANSIT",
+        "carrier": "Delhivery",
+        "awb": "MOCKDL100100101",
+        "shipped_at": "2026-12-07T18:05:00+05:30",
+        "carrier_edd": "2026-12-12",
+        "delivered_at": null,
+        "events": [
+          {"ts": "2026-12-07T18:05:00+05:30", "status": "SHIPPED", "location": "Mock Warehouse, Bhiwandi"},
+          {"ts": "2026-12-08T22:40:00+05:30", "status": "IN_TRANSIT", "location": "Mock Hub, Nagpur"},
+          {"ts": "2026-12-09T19:10:00+05:30", "status": "IN_TRANSIT", "location": "Mock Hub, Hyderabad"}
+        ]
+      }
+    },
+    {
+      "order_id": "ORD-1002",
+      "_mock": true,
+      "scenario": "COD, failed delivery attempt (NDR)",
+      "customer": {"name": "Mock Customer B", "email": "customer.b@example.com", "phone": "+91-90000-00002", "prior_contacts": 0},
+      "placed_at": "2026-12-04T15:45:00+05:30",
+      "payment": {"method": "COD", "status": "PENDING_COLLECTION", "amount_due_on_delivery": 674, "cod_fee": 75},
+      "items": [
+        {"sku": "MOCK-SERUM-02", "name": "Niacinamide Face Serum 30ml", "qty": 1, "unit_price": 599, "is_free_gift": false, "full_size": true}
+      ],
+      "order_total": 674,
+      "fulfillment": {
+        "status": "NDR",
+        "carrier": "Ecom Express",
+        "awb": "MOCKEE200200202",
+        "shipped_at": "2026-12-05T17:30:00+05:30",
+        "carrier_edd": null,
+        "delivered_at": null,
+        "events": [
+          {"ts": "2026-12-05T17:30:00+05:30", "status": "SHIPPED", "location": "Mock Warehouse, Bhiwandi"},
+          {"ts": "2026-12-09T13:15:00+05:30", "status": "OUT_FOR_DELIVERY", "location": "Mock DC, Pune"},
+          {"ts": "2026-12-09T18:50:00+05:30", "status": "DELIVERY_FAILED", "location": "Mock DC, Pune", "reason": "Customer not available"}
+        ]
+      },
+      "ndr": {"attempts_made": 1, "last_attempt_at": "2026-12-09T18:50:00+05:30", "last_reason": "Customer not available", "next_attempt_scheduled_by_carrier": "2026-12-11", "carrier_max_attempts": 3}
+    },
+    {
+      "order_id": "ORD-1003",
+      "_mock": true,
+      "scenario": "COD, returned to origin (RTO), never delivered, no payment collected",
+      "customer": {"name": "Mock Customer C", "email": "customer.c@example.com", "phone": "+91-90000-00003", "prior_contacts": 0},
+      "placed_at": "2026-11-28T10:05:00+05:30",
+      "payment": {"method": "COD", "status": "NOT_COLLECTED", "amount_collected": 0, "cod_fee": 75},
+      "items": [
+        {"sku": "MOCK-SUN-03", "name": "Sunscreen SPF 50 50g", "qty": 2, "unit_price": 475, "is_free_gift": false, "full_size": true}
+      ],
+      "order_total": 1025,
+      "fulfillment": {
+        "status": "RTO_IN_TRANSIT",
+        "carrier": "DTDC",
+        "awb": "MOCKDT300300303",
+        "shipped_at": "2026-11-29T16:00:00+05:30",
+        "carrier_edd": null,
+        "delivered_at": null,
+        "events": [
+          {"ts": "2026-11-29T16:00:00+05:30", "status": "SHIPPED", "location": "Mock Warehouse, Bhiwandi"},
+          {"ts": "2026-12-02T19:00:00+05:30", "status": "DELIVERY_FAILED", "reason": "Customer not available"},
+          {"ts": "2026-12-03T18:30:00+05:30", "status": "DELIVERY_FAILED", "reason": "Address incomplete"},
+          {"ts": "2026-12-04T17:45:00+05:30", "status": "DELIVERY_FAILED", "reason": "Customer refused"},
+          {"ts": "2026-12-05T10:00:00+05:30", "status": "RTO_INITIATED"},
+          {"ts": "2026-12-07T21:20:00+05:30", "status": "RTO_IN_TRANSIT", "location": "Mock Hub, Indore"}
+        ]
+      },
+      "rto": {"initiated_at": "2026-12-05T10:00:00+05:30", "reason": "3 failed delivery attempts", "expected_back_at_origin": null}
+    },
+    {
+      "order_id": "ORD-1004",
+      "_mock": true,
+      "scenario": "COD, delivered inside the 7-day return window; contains a free gift (non-returnable per RP-03)",
+      "customer": {"name": "Mock Customer D", "email": "customer.d@example.com", "phone": "+91-90000-00004", "prior_contacts": 0},
+      "placed_at": "2026-12-01T20:10:00+05:30",
+      "payment": {"method": "COD", "status": "COLLECTED", "amount_collected": 1323, "cod_fee": 75},
+      "items": [
+        {"sku": "MOCK-SERUM-04", "name": "Vitamin C Face Serum 20ml", "qty": 1, "unit_price": 699, "is_free_gift": false, "full_size": true},
+        {"sku": "MOCK-MIST-04", "name": "Body Mist 150ml (Vanilla)", "qty": 1, "unit_price": 549, "is_free_gift": false, "full_size": true},
+        {"sku": "MOCK-LIP-GWP", "name": "Mini Lip Balm (free gift)", "qty": 1, "unit_price": 0, "is_free_gift": true, "full_size": false}
+      ],
+      "order_total": 1323,
+      "fulfillment": {
+        "status": "DELIVERED",
+        "carrier": "Blue Dart",
+        "awb": "MOCKBD400400404",
+        "shipped_at": "2026-12-02T16:20:00+05:30",
+        "carrier_edd": "2026-12-06",
+        "delivered_at": "2026-12-06T14:05:00+05:30",
+        "proof_of_delivery": {"type": "OTP_VERIFIED_AT_DOOR", "received_by": "Recipient"},
+        "events": [
+          {"ts": "2026-12-02T16:20:00+05:30", "status": "SHIPPED"},
+          {"ts": "2026-12-06T09:30:00+05:30", "status": "OUT_FOR_DELIVERY"},
+          {"ts": "2026-12-06T14:05:00+05:30", "status": "DELIVERED"}
+        ]
+      },
+      "return_window": {"days": 7, "ends_on": "2026-12-13", "eligible_as_of": true}
+    },
+    {
+      "order_id": "ORD-1005",
+      "_mock": true,
+      "scenario": "Prepaid, delivered outside the return window",
+      "customer": {"name": "Mock Customer E", "email": "customer.e@example.com", "phone": "+91-90000-00005", "prior_contacts": 1},
+      "placed_at": "2026-11-15T09:00:00+05:30",
+      "payment": {"method": "PREPAID", "status": "PAID", "amount_paid": 1098, "cod_fee": 0},
+      "items": [
+        {"sku": "MOCK-WASH-05", "name": "Gentle Face Wash 100ml", "qty": 2, "unit_price": 549, "is_free_gift": false, "full_size": true}
+      ],
+      "order_total": 1098,
+      "fulfillment": {
+        "status": "DELIVERED",
+        "carrier": "Delhivery",
+        "awb": "MOCKDL500500505",
+        "shipped_at": "2026-11-16T15:00:00+05:30",
+        "carrier_edd": "2026-11-20",
+        "delivered_at": "2026-11-20T12:40:00+05:30",
+        "events": [
+          {"ts": "2026-11-16T15:00:00+05:30", "status": "SHIPPED"},
+          {"ts": "2026-11-20T12:40:00+05:30", "status": "DELIVERED"}
+        ]
+      },
+      "return_window": {"days": 7, "ends_on": "2026-11-27", "eligible_as_of": false}
+    },
+    {
+      "order_id": "ORD-1006",
+      "_mock": true,
+      "scenario": "Prepaid, returned, refund issued as a store gift coupon",
+      "customer": {"name": "Mock Customer F", "email": "customer.f@example.com", "phone": "+91-90000-00006", "prior_contacts": 0},
+      "placed_at": "2026-11-18T13:30:00+05:30",
+      "payment": {"method": "PREPAID", "status": "PAID", "amount_paid": 649, "cod_fee": 0},
+      "items": [
+        {"sku": "MOCK-MOIST-06", "name": "Moisturiser 50g", "qty": 1, "unit_price": 649, "is_free_gift": false, "full_size": true}
+      ],
+      "order_total": 649,
+      "fulfillment": {"status": "DELIVERED", "carrier": "Blue Dart", "awb": "MOCKBD600600606", "shipped_at": "2026-11-19T14:00:00+05:30", "delivered_at": "2026-11-22T11:15:00+05:30"},
+      "return": {"requested_at": "2026-11-24T10:00:00+05:30", "reason": "Did not suit skin", "picked_up_at": "2026-11-26T15:30:00+05:30", "received_at_facility": "2026-11-29T12:00:00+05:30"},
+      "refund": {"status": "ISSUED", "mode": "STORE_GIFT_COUPON", "issued_at": "2026-12-02T10:00:00+05:30", "reference": "GC-MOCK-7781", "amount": 599, "note": "Coupon sent to customer.f@example.com"}
+    },
+    {
+      "order_id": "ORD-1007",
+      "_mock": true,
+      "scenario": "Prepaid, cancelled before dispatch; refund initiated; repeat contacts",
+      "customer": {"name": "Mock Customer G", "email": "customer.g@example.com", "phone": "+91-90000-00007", "prior_contacts": 3},
+      "placed_at": "2026-11-30T21:00:00+05:30",
+      "payment": {"method": "PREPAID", "status": "REFUND_INITIATED", "amount_paid": 1250, "cod_fee": 0},
+      "items": [
+        {"sku": "MOCK-HAIR-07", "name": "Hair Serum 75ml", "qty": 2, "unit_price": 625, "is_free_gift": false, "full_size": true}
+      ],
+      "order_total": 1250,
+      "fulfillment": {"status": "CANCELLED", "shipped_at": null, "delivered_at": null},
+      "cancellation": {"cancelled_at": "2026-12-01T08:15:00+05:30", "cancelled_by": "CUSTOMER", "before_dispatch": true},
+      "refund": {"status": "INITIATED", "mode": "SOURCE_ACCOUNT", "initiated_at": "2026-12-01T08:20:00+05:30", "reference": "RF-MOCK-5521", "amount": 1250, "credited_at": null}
+    },
+    {
+      "order_id": "ORD-1008",
+      "_mock": true,
+      "scenario": "Prepaid, placed today, processing (not yet dispatched)",
+      "customer": {"name": "Mock Customer H", "email": "customer.h@example.com", "phone": "+91-90000-00008", "prior_contacts": 0},
+      "placed_at": "2026-12-10T09:40:00+05:30",
+      "payment": {"method": "PREPAID", "status": "PAID", "amount_paid": 899, "cod_fee": 0},
+      "items": [
+        {"sku": "MOCK-COMBO-08", "name": "Bodycare Combo", "qty": 1, "unit_price": 899, "is_free_gift": false, "full_size": true}
+      ],
+      "order_total": 899,
+      "fulfillment": {"status": "PROCESSING", "carrier": null, "awb": null, "shipped_at": null, "delivered_at": null}
+    }
+  ]
+}

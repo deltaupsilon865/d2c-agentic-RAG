@@ -1,0 +1,30 @@
+{
+  "name": "d2c-support-agent",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Policy-grounded, human-reviewed D2C support & returns agent (assignment MVP)",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "eval": "tsx eval/runEval.ts",
+    "judge:controls": "tsx eval/runEval.ts --controls-only"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.19.0",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
