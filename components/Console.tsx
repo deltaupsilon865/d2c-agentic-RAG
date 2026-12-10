@@ -62,80 +62,84 @@ export default function Console({ samples }: { samples: Sample[] }) {
 
   return (
     <div className="stack">
-      <div className="grid-console">
-        <div className="card stack">
-          <div>
-            <label htmlFor="sample">Load a sample (golden cases)</label>
-            <select id="sample" defaultValue="" onChange={(e) => loadSample(e.target.value)}>
-              <option value="" disabled>
-                Choose a scenario…
-              </option>
-              {samples.map((s) => (
-                <option key={s.id} value={s.id}>
-                  {s.id} · {s.label}
+      <div className="card stack">
+        <div className="input-grid">
+          <div className="stack">
+            <div>
+              <label htmlFor="sample">Load a sample (golden cases)</label>
+              <select id="sample" defaultValue="" onChange={(e) => loadSample(e.target.value)}>
+                <option value="" disabled>
+                  Choose a scenario…
                 </option>
+                {samples.map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {s.id} · {s.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label htmlFor="ord">Order number (optional)</label>
+              <input id="ord" value={orderNumber} onChange={(e) => setOrderNumber(e.target.value)} placeholder="ORD-1001" />
+            </div>
+          </div>
+          <div className="stack">
+            <div>
+              <label htmlFor="msg">Customer message</label>
+              <textarea id="msg" value={message} onChange={(e) => setMessage(e.target.value)} placeholder="e.g. Where is my order ORD-1001?" />
+            </div>
+            <div className="row">
+              <button onClick={run} disabled={loading || message.trim().length < 3}>
+                {loading ? "Running…" : "Run agent"}
+              </button>
+              <button className="ghost" onClick={() => { setMessage(""); setOrderNumber(""); setResult(null); setError(null); }} disabled={loading}>
+                Clear
+              </button>
+            </div>
+          </div>
+        </div>
+        <p className="small muted">
+          Mock orders: ORD-1001 … ORD-1008. ORD-9999 simulates a lookup failure. Never paste real card numbers or OTPs; they are
+          redacted and escalated.
+        </p>
+        {history.length > 0 && (
+          <details>
+            <summary className="small">Recent runs ({history.length}, stored in this browser only)</summary>
+            <ul className="list small">
+              {history.map((h) => (
+                <li key={h.request_id}>
+                  <a href="#" onClick={(e) => { e.preventDefault(); setResult(h); }}>
+                    <span className={`pill ${h.decision.decision}`}>{h.decision.decision}</span> {h.input.message.slice(0, 60)}…
+                  </a>
+                </li>
               ))}
-            </select>
-          </div>
-          <div>
-            <label htmlFor="msg">Customer message</label>
-            <textarea id="msg" value={message} onChange={(e) => setMessage(e.target.value)} placeholder="e.g. Where is my order ORD-1001?" />
-          </div>
-          <div>
-            <label htmlFor="ord">Order number (optional)</label>
-            <input id="ord" value={orderNumber} onChange={(e) => setOrderNumber(e.target.value)} placeholder="ORD-1001" />
-          </div>
-          <div className="row">
-            <button onClick={run} disabled={loading || message.trim().length < 3}>
-              {loading ? "Running…" : "Run agent"}
-            </button>
-            <button className="ghost" onClick={() => { setMessage(""); setOrderNumber(""); setResult(null); setError(null); }} disabled={loading}>
-              Clear
-            </button>
-          </div>
-          <p className="small muted">
-            Mock orders: ORD-1001 … ORD-1008. ORD-9999 simulates a lookup failure. Never paste real card numbers or OTPs; they are
-            redacted and escalated.
-          </p>
-          {history.length > 0 && (
-            <details>
-              <summary className="small">Recent runs ({history.length}, stored in this browser only)</summary>
-              <ul className="list small">
-                {history.map((h) => (
-                  <li key={h.request_id}>
-                    <a href="#" onClick={(e) => { e.preventDefault(); setResult(h); }}>
-                      <span className={`pill ${h.decision.decision}`}>{h.decision.decision}</span> {h.input.message.slice(0, 60)}…
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </details>
-          )}
-        </div>
+            </ul>
+          </details>
+        )}
+      </div>
 
-        <div>
-          {loading && (
-            <div className="card">
-              <h3>Running pipeline</h3>
-              <ul className="steps">
-                {STEPS.map((s, i) => (
-                  <li key={s} className={i > step ? "muted" : ""}>
-                    {i < step ? "✓" : i === step ? <span className="spinner" /> : "○"} &nbsp;{i + 1}. {s}
-                  </li>
-                ))}
-              </ul>
-              <p className="small muted">Usually 15–40 seconds (3–5 model calls).</p>
-            </div>
-          )}
-          {error && (
-            <div className="card flag high">
-              <b>Run failed:</b> {error}
-            </div>
-          )}
-          {!loading && !result && !error && (
-            <div className="card muted">The review screen appears here: decision, cited draft, evidence, and validation flags.</div>
-          )}
-        </div>
+      <div>
+        {loading && (
+          <div className="card">
+            <h3>Running pipeline</h3>
+            <ul className="steps">
+              {STEPS.map((s, i) => (
+                <li key={s} className={i > step ? "muted" : ""}>
+                  {i < step ? "✓" : i === step ? <span className="spinner" /> : "○"} &nbsp;{i + 1}. {s}
+                </li>
+              ))}
+            </ul>
+            <p className="small muted">Usually 15–40 seconds (3–5 model calls).</p>
+          </div>
+        )}
+        {error && (
+          <div className="card flag high">
+            <b>Run failed:</b> {error}
+          </div>
+        )}
+        {!loading && !result && !error && (
+          <div className="card muted">The review screen appears here: decision, cited draft, evidence, and validation flags.</div>
+        )}
       </div>
       {result && <Review r={result} />}
     </div>
