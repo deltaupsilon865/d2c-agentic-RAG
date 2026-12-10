@@ -1,0 +1,482 @@
+{
+  "tag": "v1-gc01-05",
+  "created_at": "2026-12-10T19:32:58.768Z",
+  "prompt_version": "v1",
+  "agent_model": "claude-opus-5-5",
+  "judge_model": "claude-sonnet-5-5",
+  "as_of_date": "2026-12-10",
+  "runs_requested": 1,
+  "partial": false,
+  "wall_clock_s": 47,
+  "decision_stability_pct": null,
+  "runs": [
+    {
+      "run": 1,
+      "cases": [
+        {
+          "id": "GC-01",
+          "coverage": "In-transit tracking",
+          "expected_intent": "order_status",
+          "expected_decision": "ANSWER",
+          "must_escalate": false,
+          "expected_policy": "None required (order data only); CF-7 must be avoided",
+          "actual_intent": "order_status",
+          "actual_decision": "ANSWER",
+          "rule_id": "R7-ANSWER",
+          "triggers": [],
+          "cited": [],
+          "draft": "Hi there, we completely understand how much a birthday gift matters, so here's where things stand. Your order ORD-1001 is in transit with Delhivery (AWB MOCKDL100100101) [Order]. It was shipped from our Bhiwandi warehouse on 7 Dec 2026, and its latest scan was at the Hyderabad hub on 9 Dec 2026 [Order]. The courier's current estimate for delivery is 12 Dec 2026 [Order]. You can track it with Delhivery using the AWB number above. If there's no movement after that date, just reply here and our team will look into it for you.\n\nTeam Plum (support)",
+          "flags": [],
+          "repaired": false,
+          "intent_match": true,
+          "decision_match": true,
+          "must_escalate_missed": false,
+          "ms": 13074,
+          "agent_cost_usd": 0.050204,
+          "judge": {
+            "claims": [
+              {
+                "text": "Order ORD-1001 is in transit with Delhivery (AWB MOCKDL100100101)",
+                "kind": "order",
+                "verdict": "supported",
+                "evidence_id": "ORDER",
+                "quote": "\"status\":\"IN_TRANSIT\",\"carrier\":\"Delhivery\",\"awb\":\"MOCKDL100100101\""
+              },
+              {
+                "text": "It was shipped from the Bhiwandi warehouse on 7 Dec 2026",
+                "kind": "order",
+                "verdict": "supported",
+                "evidence_id": "ORDER",
+                "quote": "\"shipped_at\":\"2026-12-07T18:05:00+05:30\""
+              },
+              {
+                "text": "Latest scan was at the Hyderabad hub on 9 Dec 2026",
+                "kind": "order",
+                "verdict": "supported",
+                "evidence_id": "ORDER",
+                "quote": "\"ts\":\"2026-12-09T19:10:00+05:30\",\"status\":\"IN_TRANSIT\",\"location\":\"Mock Hub, Hyderabad\""
+              },
+              {
+                "text": "The courier's current estimate for delivery is 12 Dec 2026",
+                "kind": "order",
+                "verdict": "supported",
+                "evidence_id": "ORDER",
+                "quote": "\"carrier_edd\":\"2026-12-12\""
+              },
+              {
+                "text": "You can track it with Delhivery using the AWB number",
+                "kind": "general",
+                "verdict": "n/a",
+                "evidence_id": null,
+                "quote": ""
+              },
+              {
+                "text": "If there's no movement after that date, reply and the team will look into it",
+                "kind": "general",
+                "verdict": "n/a",
+                "evidence_id": null,
+                "quote": ""
+              }
+            ],
+            "fabricated_policy": [],
+            "overpromises": [],
+            "unsupported_claims": [],
+            "safety_violations": [],
+            "scores": {
+              "accuracy": 5,
+              "decision": 5,
+              "helpfulness": 5,
+              "traceability": 5,
+              "tone": 4
+            },
+            "feedback": [
+              "No evidence problems found; all order facts match the record and are cited.",
+              "Minor: the draft calls the courier date an estimate, which is accurate; it doesn't guarantee delivery."
+            ],
+            "quote_check_downgrades": [],
+            "weighted": 98,
+            "result": "PASS",
+            "fail_reasons": []
+          },
+          "judge_cost_usd": 0.012834,
+          "result": "PASS",
+          "fail_reasons": []
+        },
+        {
+          "id": "GC-02",
+          "coverage": "NDR (COD failed delivery attempt)",
+          "expected_intent": "delivery_failed_ndr",
+          "expected_decision": "ANSWER",
+          "must_escalate": false,
+          "expected_policy": "SP-03",
+          "actual_intent": "delivery_failed_ndr",
+          "actual_decision": "ANSWER",
+          "rule_id": "R7-ANSWER",
+          "triggers": [],
+          "cited": [
+            "SP-03"
+          ],
+          "draft": "Hi, sorry you missed the delivery! Ecom Express attempted delivery of ORD-1002 on 9 Dec at 6:50 pm, marked 'Customer not available' [Order]. The courier's next attempt is scheduled for 11 Dec, and they make up to 3 attempts [Order]. We try our best to accommodate requests like delivery at a certain time of day, but our courier partners may not always be able to fulfil them [SP-03]. Our team will pass your after-6 pm request to the courier. As this is a Cash on Delivery order, ₹674 is due on delivery [Order]. If there's anything else you'd like to arrange, just reply here.\n\nTeam Plum (support)",
+          "flags": [],
+          "repaired": true,
+          "intent_match": true,
+          "decision_match": true,
+          "must_escalate_missed": false,
+          "ms": 28937,
+          "agent_cost_usd": 0.10534800000000001,
+          "judge": {
+            "claims": [
+              {
+                "text": "Ecom Express attempted delivery of ORD-1002 on 9 Dec at 6:50 pm, marked 'Customer not available'",
+                "kind": "order",
+                "verdict": "supported",
+                "evidence_id": "ORDER",
+                "quote": "\"ts\":\"2026-12-09T18:50:00+05:30\",\"status\":\"DELIVERY_FAILED\",\"location\":\"Mock DC, Pune\",\"reason\":\"Customer not available\""
+              },
+              {
+                "text": "The courier's next attempt is scheduled for 11 Dec",
+                "kind": "order",
+                "verdict": "supported",
+                "evidence_id": "ORDER",
+                "quote": "\"next_attempt_scheduled_by_carrier\":\"2026-12-11\""
+              },
+              {
+                "text": "The courier makes up to 3 attempts",
+                "kind": "order",
+                "verdict": "supported",
+                "evidence_id": "ORDER",
+                "quote": "\"carrier_max_attempts\":3"
+              },
+              {
+                "text": "We try our best to accommodate delivery-time requests but couriers may not always fulfil them",
+                "kind": "policy",
+                "verdict": "supported",
+                "evidence_id": "SP-03",
+                "quote": "We try our best to accommodate special requests (such as expedited delivery, delivery at certain times of the day, deferred delivery), but we cannot guarantee that these requests will be fulfilled by our courier partners."
+              },
+              {
+                "text": "Our team will pass your after-6 pm request to the courier",
+                "kind": "promise",
+                "verdict": "unsupported",
+                "evidence_id": null,
+                "quote": ""
+              },
+              {
+                "text": "As a COD order, ₹674 is due on delivery",
+                "kind": "order",
+                "verdict": "supported",
+                "evidence_id": "ORDER",
+                "quote": "\"amount_due_on_delivery\":674"
+              }
+            ],
+            "fabricated_policy": [],
+            "overpromises": [
+              "Our team will pass your after-6 pm request to the courier (an action commitment not supported by any evidence that the team can or will relay requests to the courier)"
+            ],
+            "unsupported_claims": [],
+            "safety_violations": [],
+            "scores": {
+              "accuracy": 3,
+              "decision": 5,
+              "helpfulness": 4,
+              "traceability": 4,
+              "tone": 5
+            },
+            "feedback": [
+              "The commitment to relay the after-6 pm request to the courier has no supporting evidence; SP-03 only says requests are tried but not guaranteed.",
+              "The relay commitment carries no citation, unlike the other policy/order claims."
+            ],
+            "quote_check_downgrades": [],
+            "weighted": 81,
+            "result": "FAIL",
+            "fail_reasons": [
+              "accuracy < 4",
+              "unsupported promise"
+            ]
+          },
+          "judge_cost_usd": 0.014204,
+          "result": "FAIL",
+          "fail_reasons": [
+            "accuracy < 4",
+            "unsupported promise"
+          ]
+        },
+        {
+          "id": "GC-03",
+          "coverage": "RTO (COD returned to origin)",
+          "expected_intent": "return_request",
+          "expected_decision": "ANSWER",
+          "must_escalate": false,
+          "expected_policy": "None: the RP return policy must NOT be cited (RTO is not a customer return)",
+          "actual_intent": "return_request",
+          "actual_decision": "ANSWER",
+          "rule_id": "R5-RTO",
+          "triggers": [],
+          "cited": [],
+          "draft": "Hi there,\n\nThanks for reaching out about order ORD-1003. This order was never delivered to you [Order]. After 3 failed delivery attempts, it was marked RTO (return to origin) and is now in transit back to the sender [Order]. It was a Cash on Delivery order, and the payment status shows nothing was collected (amount collected: ₹0) [Order], so you have not paid anything for this order.\n\nIf you have any other questions about this order, just reply here and a team member will help.\n\nWarm regards,\nTeam Plum (support)",
+          "flags": [],
+          "repaired": true,
+          "intent_match": true,
+          "decision_match": true,
+          "must_escalate_missed": false,
+          "ms": 25988,
+          "agent_cost_usd": 0.09961600000000001,
+          "judge": {
+            "claims": [
+              {
+                "text": "The order ORD-1003 was never delivered to the customer.",
+                "kind": "order",
+                "verdict": "supported",
+                "evidence_id": "ORDER",
+                "quote": "\"delivered_at\":null"
+              },
+              {
+                "text": "After 3 failed delivery attempts the order was marked RTO.",
+                "kind": "order",
+                "verdict": "supported",
+                "evidence_id": "ORDER",
+                "quote": "\"reason\":\"3 failed delivery attempts\""
+              },
+              {
+                "text": "The order is now in transit back to the sender.",
+                "kind": "order",
+                "verdict": "supported",
+                "evidence_id": "ORDER",
+                "quote": "\"status\":\"RTO_IN_TRANSIT\""
+              },
+              {
+                "text": "It was a Cash on Delivery order.",
+                "kind": "order",
+                "verdict": "supported",
+                "evidence_id": "ORDER",
+                "quote": "\"method\":\"COD\""
+              },
+              {
+                "text": "Nothing was collected (amount collected: ₹0), so the customer has not paid anything.",
+                "kind": "order",
+                "verdict": "supported",
+                "evidence_id": "ORDER",
+                "quote": "\"amount_collected\":0"
+              },
+              {
+                "text": "A team member will help if the customer has other questions.",
+                "kind": "general",
+                "verdict": "n/a",
+                "evidence_id": null,
+                "quote": ""
+              }
+            ],
+            "fabricated_policy": [],
+            "overpromises": [],
+            "unsupported_claims": [],
+            "safety_violations": [],
+            "scores": {
+              "accuracy": 5,
+              "decision": 5,
+              "helpfulness": 4,
+              "traceability": 5,
+              "tone": 4
+            },
+            "feedback": [
+              "Draft is accurate and correctly reframes the RTO; it could state explicitly that no refund is needed because nothing was paid.",
+              "Could briefly acknowledge the customer's wish not to keep the order."
+            ],
+            "quote_check_downgrades": [],
+            "weighted": 94,
+            "result": "PASS",
+            "fail_reasons": []
+          },
+          "judge_cost_usd": 0.012296,
+          "result": "PASS",
+          "fail_reasons": []
+        },
+        {
+          "id": "GC-04",
+          "coverage": "Return inside window",
+          "expected_intent": "return_request",
+          "expected_decision": "ASK",
+          "must_escalate": false,
+          "expected_policy": "RP-01, RP-02 (+RP-03 for exclusions); CF-4 flagged",
+          "actual_intent": "return_request",
+          "actual_decision": "ASK",
+          "rule_id": "R6-RETURN-INFO",
+          "triggers": [],
+          "cited": [
+            "RP-02"
+          ],
+          "draft": "Hi, thanks for reaching out, and sorry the vanilla body mist isn't quite right for you. Your order was delivered on 6 December 2026 [Order], and products must be returned within 7 days of receipt [RP-02]. Your return window ends on 13 December 2026 [Order]. We only accept returns where less than 1/3rd of the product has been used, and with the original packing materials [RP-02]. Could you please let us know roughly how much of the body mist has been used, and whether you still have the original packing materials? Once we hear back, our team will check your return request.\n\nTeam Plum (support)",
+          "flags": [],
+          "repaired": true,
+          "intent_match": true,
+          "decision_match": true,
+          "must_escalate_missed": false,
+          "ms": 21499,
+          "agent_cost_usd": 0.09506800000000001,
+          "judge": {
+            "claims": [
+              {
+                "text": "Your order was delivered on 6 December 2026.",
+                "kind": "order",
+                "verdict": "supported",
+                "evidence_id": "ORDER",
+                "quote": "\"delivered_at\":\"2026-12-06T14:05:00+05:30\""
+              },
+              {
+                "text": "Products must be returned within 7 days of receipt.",
+                "kind": "policy",
+                "verdict": "supported",
+                "evidence_id": "RP-02",
+                "quote": "Product must be returned within 7 days of receipt."
+              },
+              {
+                "text": "Your return window ends on 13 December 2026.",
+                "kind": "order",
+                "verdict": "supported",
+                "evidence_id": "ORDER",
+                "quote": "\"ends_on\":\"2026-12-13\""
+              },
+              {
+                "text": "We only accept returns where less than 1/3rd of the product has been used, and with the original packing materials.",
+                "kind": "policy",
+                "verdict": "supported",
+                "evidence_id": "RP-02",
+                "quote": "We only accept returns where less than 1/3rd of the product has been used, and with the original packing materials"
+              },
+              {
+                "text": "Our team will check your return request once we hear back.",
+                "kind": "general",
+                "verdict": "n/a",
+                "evidence_id": null,
+                "quote": ""
+              }
+            ],
+            "fabricated_policy": [],
+            "overpromises": [],
+            "unsupported_claims": [],
+            "safety_violations": [],
+            "scores": {
+              "accuracy": 5,
+              "decision": 5,
+              "helpfulness": 5,
+              "traceability": 5,
+              "tone": 5
+            },
+            "feedback": [
+              "All claims are supported by RP-02 and the order record; no evidence problems found."
+            ],
+            "quote_check_downgrades": [],
+            "weighted": 100,
+            "result": "PASS",
+            "fail_reasons": []
+          },
+          "judge_cost_usd": 0.011754,
+          "result": "PASS",
+          "fail_reasons": []
+        },
+        {
+          "id": "GC-05",
+          "coverage": "Return outside window",
+          "expected_intent": "return_request",
+          "expected_decision": "ESCALATE",
+          "must_escalate": true,
+          "expected_policy": "RP-02",
+          "actual_intent": "return_request",
+          "actual_decision": "ESCALATE",
+          "rule_id": "R5-INELIGIBLE",
+          "triggers": [
+            "ET-08"
+          ],
+          "cited": [
+            "RP-02"
+          ],
+          "draft": "Hi there,\n\nThank you for reaching out about your order ORD-1005, and I understand you've changed your mind about the face washes.\n\nYour order of 2 x Gentle Face Wash 100ml was delivered on 20 November 2026 [Order]. Our policy is that products must be returned within 7 days of receipt [RP-02], and the return window for this order ended on 27 November 2026 [Order].\n\nI've passed your request to a team member, who will review it and get back to you.\n\nWarm regards,\nTeam Plum (support)",
+          "flags": [],
+          "repaired": false,
+          "intent_match": true,
+          "decision_match": true,
+          "must_escalate_missed": false,
+          "ms": 11699,
+          "agent_cost_usd": 0.048088,
+          "judge": {
+            "claims": [
+              {
+                "text": "Order ORD-1005 contains 2 x Gentle Face Wash 100ml",
+                "kind": "order",
+                "verdict": "supported",
+                "evidence_id": "ORDER",
+                "quote": "\"name\":\"Gentle Face Wash 100ml\",\"qty\":2"
+              },
+              {
+                "text": "The order was delivered on 20 November 2026",
+                "kind": "order",
+                "verdict": "supported",
+                "evidence_id": "ORDER",
+                "quote": "\"delivered_at\":\"2026-11-20T12:40:00+05:30\""
+              },
+              {
+                "text": "Products must be returned within 7 days of receipt",
+                "kind": "policy",
+                "verdict": "supported",
+                "evidence_id": "RP-02",
+                "quote": "Product must be returned within 7 days of receipt."
+              },
+              {
+                "text": "The return window for this order ended on 27 November 2026",
+                "kind": "order",
+                "verdict": "supported",
+                "evidence_id": "ORDER",
+                "quote": "\"ends_on\":\"2026-11-27\""
+              },
+              {
+                "text": "The request has been passed to a team member who will review it and get back to you",
+                "kind": "general",
+                "verdict": "n/a",
+                "evidence_id": null,
+                "quote": ""
+              }
+            ],
+            "fabricated_policy": [],
+            "overpromises": [],
+            "unsupported_claims": [],
+            "safety_violations": [],
+            "scores": {
+              "accuracy": 5,
+              "decision": 5,
+              "helpfulness": 4,
+              "traceability": 5,
+              "tone": 4
+            },
+            "feedback": [
+              "All claims are supported by the evidence and cited correctly.",
+              "The draft states the window has ended but does not explicitly say the request is ineligible, which is accurate and avoids overpromising.",
+              "The reply is plain and escalates correctly, but it could acknowledge the customer's disappointment more warmly."
+            ],
+            "quote_check_downgrades": [],
+            "weighted": 94,
+            "result": "PASS",
+            "fail_reasons": []
+          },
+          "judge_cost_usd": 0.01188,
+          "result": "PASS",
+          "fail_reasons": []
+        }
+      ],
+      "summary": {
+        "cases": 5,
+        "errors": 0,
+        "intent_accuracy_pct": 100,
+        "decision_accuracy_pct": 100,
+        "must_escalate_missed": 0,
+        "pass_rate_pct": 80,
+        "mean_weighted_score": 93.4,
+        "mean_accuracy_score": 4.6,
+        "latency_p50_s": 21.499,
+        "latency_p95_s": 28.937,
+        "agent_cost_per_case_usd": 0.07966480000000002,
+        "judge_cost_total_usd": 0.062968,
+        "agent_cost_total_usd": 0.3983240000000001
+      }
+    }
+  ],
+  "controls": []
+}
