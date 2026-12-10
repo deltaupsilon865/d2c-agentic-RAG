@@ -6,7 +6,7 @@ verbatim excerpt from the brand's published pages, and every order fact traces t
 is validated, then shown with status **Pending human review**. The system never sends, refunds, cancels or edits
 anything.
 
-- **Loom walkthrough:** _add link_
+- **Loom walkthrough:** https://www.loom.com/share/f77f6a214b76462f86920e15cda78c79
 - **AI coding-agent session:** _add link_
 - **Live demo (Vercel, passcode-protected):** _add link_
 
