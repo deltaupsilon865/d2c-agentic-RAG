@@ -33,7 +33,7 @@ anything.
 | `data/orders.mock.json` | 8 mock orders covering every lifecycle state the brief asks for |
 | `data/golden_cases.json`, `data/sample_inputs.json` | 23 golden cases + 2 negative controls; console samples |
 | `docs/Intent_Document.docx` | Intent document (2 pages) |
-| `docs/ASSUMPTIONS.md` | Assumptions A1–A17 (cite these in the pitch) |
+| `docs/ASSUMPTIONS.md` | Assumptions A1–A40 with an index of ambiguities (cite these in the pitch) |
 | `docs/JUDGE_RULESET.md` | Rough ruleset for the LLM judge (bonus) |
 | `docs/FAILURES.md` | Failure → fix log (fill from real runs) |
 | `validation/Golden_Dataset.xlsx` | Validation record: golden cases, negative controls, rubric, coverage, 3-run, regression |
